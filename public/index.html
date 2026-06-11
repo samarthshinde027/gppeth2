@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Peth Village – Official Portal V4</title>
+<meta name="description" content="Official Village Portal for Peth, Latur Taluka, Latur District, Maharashtra">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Playfair+Display:wght@400;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --saffron:#E8612C; --saffron-light:#F4874B; --gold:#D4A017;
+  --green:#138808; --navy:#1A2744;
+  --bg:#F7F3EE; --bg2:#EDE8E1; --bg3:#fff;
+  --text:#1A1A1A; --text2:#4A4A4A; --text3:#888;
+  --border:#D9D0C6; --card:#fff; --shadow:rgba(0,0,0,0.10);
+  --header:linear-gradient(135deg,#1A2744 0%,#2D3F6E 60%,#E8612C 100%);
+  --nav:#1A2744; --accent:#E8612C;
+  --font-size:14px; --font-family:'DM Sans',sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#101624; --bg2:#161E30; --bg3:#1D2740;
+  --text:#F0EDE8; --text2:#C5BEB2; --text3:#888;
+  --border:#2E3A56; --card:#1D2740; --shadow:rgba(0,0,0,0.4);
+  --nav:#0B1120;
+}
+
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-family);font-size:var(--font-size);background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden;}
+
+/* ===== LOGIN SCREEN ===== */
+#loginScreen{
+  position:fixed;inset:0;background:var(--header);z-index:9999;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.login-box{
+  background:var(--card);border-radius:24px;padding:40px 36px;
+  width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,0.3);
+  animation:popIn .4s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.login-logo{text-align:center;margin-bottom:24px;}
+.login-logo div:first-child{font-size:52px;}
+.login-logo h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;margin-top:8px;color:var(--text);}
+.login-logo p{font-size:12px;color:var(--text3);margin-top:4px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.form-group input,.form-group select{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);
+  border-radius:12px;font-size:14px;font-family:var(--font-family);
+  background:var(--bg2);color:var(--text);outline:none;
+  transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--saffron);}
+.login-btn{
+  width:100%;padding:13px;background:var(--saffron);color:#fff;
+  border:none;border-radius:12px;font-size:15px;font-weight:700;
+  cursor:pointer;font-family:var(--font-family);
+  transition:background .2s,transform .1s;margin-top:4px;
+}
+.login-btn:hover{background:var(--saffron-light);}
+.login-btn:active{transform:scale(.98);}
+.login-error{background:rgba(231,76,60,.1);color:#E74C3C;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:12px;display:none;}
+.login-tabs{display:flex;gap:8px;margin-bottom:24px;}
+.login-tab{flex:1;padding:8px;text-align:center;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text3);transition:all .2s;}
+.login-tab.active{background:var(--saffron);color:#fff;border-color:var(--saffron);}
+.guest-btn{width:100%;padding:10px;background:transparent;color:var(--text3);border:1.5px solid var(--border);border-radius:12px;font-size:13px;cursor:pointer;font-family:var(--font-family);margin-top:10px;transition:all .2s;}
+.guest-btn:hover{border-color:var(--saffron);color:var(--saffron);}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:var(--saffron);color:#fff;font-size:11px;
+  padding:5px 16px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:4px;
+}
+.topbar a{color:#fff;text-decoration:none;margin-left:8px;opacity:.9;}
+.topbar a:hover{opacity:1;}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.live-time{font-weight:700;font-size:12px;letter-spacing:.5px;}
+.theme-toggle,.lang-btn{
+  background:rgba(255,255,255,.2);border:none;color:#fff;
+  padding:3px 10px;border-radius:10px;cursor:pointer;
+  font-size:11px;font-family:var(--font-family);transition:background .2s;
+}
+.theme-toggle:hover,.lang-btn:hover{background:rgba(255,255,255,.35);}
+#searchInput{
+  padding:3px 10px;border-radius:10px;border:none;
+  font-size:11px;width:120px;background:rgba(255,255,255,.2);
+  color:#fff;outline:none;
+}
+#searchInput::placeholder{color:rgba(255,255,255,.7);}
+
+/* ===== USER BADGE ===== */
+.user-badge{
+  background:rgba(255,255,255,.2);padding:3px 12px;border-radius:10px;
+  font-size:11px;font-weight:600;cursor:pointer;border:none;color:#fff;
+  font-family:var(--font-family);
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--header);color:#fff;
+  padding:20px 16px 14px;text-align:center;
+  position:relative;overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 20 L55 50 L30 55 L5 50 L5 20Z' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+}
+.header-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;}
+.village-emblem{font-size:44px;margin-bottom:4px;}
+.village-marathi{font-family:'Tiro Devanagari Marathi',serif;font-size:22px;color:#F4C875;}
+.village-eng{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;letter-spacing:1px;}
+.village-tag{font-size:11px;color:rgba(255,255,255,.75);margin-top:4px;letter-spacing:2px;text-transform:uppercase;}
+.header-badges{margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:3px 12px;border-radius:20px;font-size:10px;}
+
+/* ===== NAV ===== */
+nav{background:var(--nav);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px var(--shadow);}
+.nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1400px;margin:0 auto;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-tab{
+  color:rgba(255,255,255,.65);padding:12px 14px;cursor:pointer;
+  font-size:12px;font-weight:500;white-space:nowrap;
+  border-bottom:3px solid transparent;transition:all .2s;
+  user-select:none;display:flex;align-items:center;gap:4px;
+  flex-shrink:0;
+}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav-tab.active{color:var(--saffron);border-bottom-color:var(--saffron);}
+
+/* ===== PAGES ===== */
+.page{display:none;max-width:1200px;margin:0 auto;padding:24px 16px 60px;}
+.page.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== ADMIN TOOLBAR ===== */
+.admin-toolbar{
+  background:linear-gradient(135deg,#1A2744,#2D3F6E);
+  border-radius:14px;padding:14px 18px;margin-bottom:20px;
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  border:2px solid var(--saffron);
+}
+.admin-toolbar.visible{display:flex;}
+.atool-label{color:rgba(255,255,255,.7);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-right:4px;}
+.atool-btn{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer;
+  font-size:11px;font-family:var(--font-family);transition:all .2s;
+  display:flex;align-items:center;gap:4px;
+}
+.atool-btn:hover{background:var(--saffron);border-color:var(--saffron);}
+.atool-btn.danger{background:rgba(231,76,60,.2);border-color:#E74C3C;}
+.atool-btn.danger:hover{background:#E74C3C;}
+input[type=color].color-pick{width:28px;height:28px;border:none;border-radius:6px;cursor:pointer;padding:2px;background:rgba(255,255,255,.2);}
+.font-size-ctrl{display:flex;align-items:center;gap:4px;}
+.font-size-ctrl button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1;}
+.font-size-ctrl span{color:#fff;font-size:12px;min-width:28px;text-align:center;}
+
+/* ===== GP TOOLBAR ===== */
+.gp-toolbar{
+  background:linear-gradient(135deg,#138808,#1DA412);
+  border-radius:14px;padding:12px 18px;margin-bottom:20px;
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.gp-toolbar.visible{display:flex;}
+
+/* ===== SECTION TITLES ===== */
+.section-title{
+  font-family:'Playfair Display',serif;font-size:22px;font-weight:700;
+  color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:8px;
+}
+.section-subtitle{color:var(--text3);font-size:13px;margin-bottom:20px;}
+.divider{width:50px;height:4px;background:var(--saffron);border-radius:2px;margin:6px 0 20px;}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px;box-shadow:0 2px 10px var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow);}
+
+/* ===== GRIDS ===== */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+
+/* ===== STAT CARDS ===== */
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 14px;text-align:center;position:relative;overflow:hidden;
+}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--saffron);}
+.stat-card.green::before{background:var(--green);}
+.stat-card.gold::before{background:var(--gold);}
+.stat-num{font-size:28px;font-weight:700;font-family:'Playfair Display',serif;color:var(--saffron);}
+.stat-card.green .stat-num{color:var(--green);}
+.stat-card.gold .stat-num{color:var(--gold);}
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-top:4px;}
+
+/* ===== PROGRESS ===== */
+.progress-wrap{margin-bottom:14px;}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:5px;}
+.progress-bar{background:var(--bg2);border-radius:6px;height:9px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:6px;background:var(--saffron);width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+
+/* ===== INFO TABLE ===== */
+.info-table{width:100%;border-collapse:collapse;}
+.info-table tr{border-bottom:1px solid var(--border);}
+.info-table tr:last-child{border-bottom:none;}
+.info-table td{padding:10px 6px;font-size:13px;}
+.info-table td:first-child{color:var(--text3);width:45%;font-weight:500;}
+.info-table td:last-child{color:var(--text);font-weight:600;}
+
+/* ===== CHIPS ===== */
+.chip-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;transition:all .2s;color:var(--text2);}
+.chip:hover{background:var(--saffron);color:#fff;border-color:var(--saffron);}
+
+/* ===== HERO BANNER ===== */
+.hero-banner{background:var(--header);border-radius:18px;padding:32px 24px;color:#fff;margin-bottom:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.hero-text h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;}
+.hero-text p{color:rgba(255,255,255,.8);font-size:13px;margin-top:6px;max-width:480px;line-height:1.7;}
+
+/* ===== ABOUT HERO ===== */
+.about-hero{background:var(--header);border-radius:18px;padding:32px;color:#fff;margin-bottom:24px;text-align:center;}
+.about-hero h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;}
+.about-hero p{color:rgba(255,255,255,.82);margin-top:10px;line-height:1.8;max-width:640px;margin-left:auto;margin-right:auto;font-size:13px;}
+
+/* ===== WEATHER ===== */
+.weather-main{background:linear-gradient(135deg,#1A2744,#2D5A8E);border-radius:18px;padding:28px;color:#fff;text-align:center;margin-bottom:20px;}
+.weather-temp{font-size:56px;font-weight:700;font-family:'Playfair Display',serif;}
+.forecast-day{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;}
+
+/* ===== SOCIAL POSTS ===== */
+.social-post{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.social-post-img{width:100%;height:160px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;}
+.social-post-body{padding:12px;}
+.social-post-tag{font-size:10px;color:var(--saffron);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.social-meta{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--text3);}
+
+/* ===== SCHEME CARDS ===== */
+.scheme-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid var(--green);}
+.scheme-card.orange{border-left-color:var(--saffron);}
+.scheme-card.gold{border-left-color:var(--gold);}
+.scheme-card h4{font-size:14px;font-weight:600;margin-bottom:5px;}
+.scheme-card p{font-size:12px;color:var(--text3);line-height:1.6;}
+.scheme-tag{display:inline-block;background:rgba(19,136,8,.12);color:var(--green);padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-bottom:6px;}
+.scheme-card.orange .scheme-tag{background:rgba(232,97,44,.12);color:var(--saffron);}
+.scheme-card.gold .scheme-tag{background:rgba(212,160,23,.12);color:var(--gold);}
+
+/* ===== PORTAL CARDS ===== */
+.portal-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);transition:all .2s;}
+.portal-card:hover{background:var(--saffron);color:#fff;border-color:var(--saffron);}
+.portal-card:hover .portal-desc{color:rgba(255,255,255,.8);}
+.portal-icon{font-size:28px;}
+.portal-name{font-weight:600;font-size:14px;}
+.portal-desc{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* ===== ROUTE CARDS ===== */
+.route-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;border-top:4px solid var(--saffron);}
+.route-card.rail{border-top-color:var(--gold);}
+.route-card.air{border-top-color:var(--navy);}
+.route-item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.route-item:last-child{border:none;}
+.route-item span:last-child{color:var(--saffron);font-weight:600;}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--saffron);opacity:.3;}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:'';position:absolute;left:-22px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--saffron);border:2px solid var(--card);}
+.tl-year{font-size:11px;font-weight:700;color:var(--saffron);text-transform:uppercase;letter-spacing:1px;}
+.tl-text{font-size:13px;color:var(--text2);line-height:1.7;margin-top:3px;}
+
+/* ===== GALLERY ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.gallery-item{border-radius:12px;overflow:hidden;background:var(--bg2);height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;cursor:pointer;transition:transform .2s;border:1px solid var(--border);position:relative;}
+.gallery-item:hover{transform:scale(1.03);}
+.gallery-overlay{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);color:#fff;padding:8px;font-size:11px;text-align:center;}
+
+/* ===== POL CARDS ===== */
+.pol-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.pol-person{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.pol-avatar{width:46px;height:46px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.pol-name{font-weight:700;font-size:14px;}
+.pol-role{font-size:11px;color:var(--text3);}
+.pol-party-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+
+/* ===== ICON CARDS ===== */
+.icon-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.icon-card .ico{font-size:32px;margin-bottom:8px;}
+.icon-card h4{font-size:13px;font-weight:600;margin-bottom:4px;}
+.icon-card p{font-size:11px;color:var(--text3);}
+
+/* ===== NOTICE CARDS ===== */
+.notice-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid var(--saffron);margin-bottom:12px;}
+
+/* ===== EVENTS ===== */
+.event-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;border-left:5px solid var(--saffron);display:flex;gap:14px;align-items:flex-start;}
+.event-date{background:var(--saffron);color:#fff;padding:8px;border-radius:8px;text-align:center;min-width:50px;}
+.event-date .ed-num{font-size:18px;font-weight:800;}
+.event-date .ed-mon{font-size:9px;}
+
+/* ===== QUICK LINKS ===== */
+.quick-link{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--text2);text-decoration:none;margin:3px;transition:all .2s;}
+.quick-link:hover{background:var(--saffron);color:#fff;border-color:var(--saffron);}
+
+/* ===== EDITABLES ===== */
+.editable-text[contenteditable="true"]{
+  outline:2px dashed var(--saffron);border-radius:4px;
+  padding:2px 4px;min-width:20px;
+}
+.editable-img-wrap{position:relative;display:inline-block;}
+.img-edit-btn{
+  position:absolute;top:6px;right:6px;background:var(--saffron);
+  color:#fff;border:none;padding:4px 10px;border-radius:8px;
+  font-size:11px;cursor:pointer;font-family:var(--font-family);
+  display:none;
+}
+.editable-img-wrap:hover .img-edit-btn{display:block;}
+
+/* ===== ADMIN PANEL PAGE ===== */
+.admin-section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;}
+.admin-section h3{font-size:16px;font-weight:700;margin-bottom:14px;color:var(--text);display:flex;align-items:center;gap:8px;}
+.user-row{display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg2);border-radius:10px;margin-bottom:8px;flex-wrap:wrap;}
+.user-row .role-badge{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;color:#fff;}
+.role-admin{background:#E74C3C;}
+.role-gp{background:var(--green);}
+.role-villager{background:#2980B9;}
+.admin-input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:var(--font-family);background:var(--bg2);color:var(--text);outline:none;margin-bottom:10px;}
+.admin-input:focus{border-color:var(--saffron);}
+.admin-select{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:var(--font-family);background:var(--bg2);color:var(--text);outline:none;margin-bottom:10px;}
+.admin-btn{padding:9px 20px;background:var(--saffron);color:#fff;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:var(--font-family);font-weight:600;transition:background .2s;}
+.admin-btn:hover{background:var(--saffron-light);}
+.admin-btn.green{background:var(--green);}
+.admin-btn.red{background:#E74C3C;}
+
+/* ===== CREATE POST MODAL ===== */
+#postModal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);
+  z-index:500;align-items:center;justify-content:center;padding:20px;
+}
+#postModal.open{display:flex;}
+.modal-box{background:var(--card);border-radius:18px;padding:28px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;}
+.modal-box h3{font-size:18px;font-weight:700;margin-bottom:18px;}
+.modal-input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:var(--font-family);background:var(--bg2);color:var(--text);outline:none;margin-bottom:12px;}
+.modal-input:focus{border-color:var(--saffron);}
+textarea.modal-input{resize:vertical;min-height:80px;}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:4px;}
+.modal-btn{padding:9px 20px;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:var(--font-family);font-weight:600;}
+.modal-btn.primary{background:var(--saffron);color:#fff;}
+.modal-btn.secondary{background:var(--bg2);color:var(--text2);}
+
+/* ===== FOOTER ===== */
+footer{background:var(--nav);color:rgba(255,255,255,.7);text-align:center;padding:24px 16px;font-size:12px;}
+footer strong{color:var(--saffron);}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  .topbar{font-size:10px;padding:4px 10px;}
+  #searchInput{width:90px;}
+  header{padding:16px 12px 12px;}
+  .village-eng{font-size:22px;}
+  .village-marathi{font-size:18px;}
+  .hero-banner{padding:20px 16px;}
+  .hero-text h2{font-size:18px;}
+  .weather-temp{font-size:42px;}
+  .login-box{padding:28px 20px;}
+  .section-title{font-size:18px;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .page{padding:16px 12px 50px;}
+  .admin-toolbar,.gp-toolbar{padding:10px 12px;}
+}
+@media(max-width:380px){
+  .grid-4{grid-template-columns:1fr 1fr;}
+  .village-eng{font-size:18px;}
+}
+
+/* ===== SEARCH OVERLAY ===== */
+#searchOverlay{display:none;position:fixed;top:auto;right:10px;top:80px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;z-index:999;width:280px;box-shadow:0 8px 28px var(--shadow);}
+
+/* ===== SCROLL TO TOP ===== */
+#scrollTop{position:fixed;bottom:20px;right:16px;background:var(--saffron);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;box-shadow:0 4px 12px rgba(232,97,44,.4);display:none;z-index:200;transition:opacity .2s;}
+
+/* Print styles */
+@media print{nav,.topbar,#scrollTop,.admin-toolbar,.gp-toolbar{display:none!important;}.page{display:block!important;max-width:100%!important;}}
+
+/* ===== FINAL FIXES: SHORT NAV + ADMIN DATABASE ===== */
+.more-menu{display:none;position:sticky;top:44px;z-index:99;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 8px 20px var(--shadow);padding:10px;gap:8px;flex-wrap:wrap;justify-content:center;}
+.more-menu.open{display:flex;}
+.more-menu button{border:1px solid var(--border);background:var(--bg2);color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-family:var(--font-family);cursor:pointer;}
+.more-menu button:hover{background:var(--saffron);color:#fff;border-color:var(--saffron);}
+.nav-inner{justify-content:center;overflow-x:visible;flex-wrap:wrap;}
+.nav-tab{padding:10px 12px;border-radius:10px;margin:4px 2px;border-bottom:0;}
+.nav-tab.active{background:rgba(232,97,44,.16);}
+.social-post-tag{display:none!important;}
+.complaint-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;}
+.complaint-status{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(232,97,44,.14);color:var(--saffron);font-size:10px;font-weight:700;}
+.login-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;}
+.login-quick button{padding:7px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text2);font-size:11px;cursor:pointer;font-family:var(--font-family);}
+@media(max-width:700px){.nav-inner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.nav-tab{margin:0;border-radius:0}.more-menu{top:41px}.topbar-right{width:100%;justify-content:center}}
+
+/* ===== TOP RIGHT LOGIN MODAL UPDATE ===== */
+#loginScreen{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;
+  align-items:center;justify-content:flex-end;padding:18px;backdrop-filter:blur(4px);
+}
+#loginScreen.open{display:flex;}
+#loginScreen .login-box{max-width:380px;margin-left:auto;}
+.small-login-btn{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font-family);}
+.small-login-btn:hover{background:rgba(255,255,255,.35);}
+.social-post-tag{display:none!important;}
+@media(max-width:600px){#loginScreen{align-items:flex-start;justify-content:center;padding-top:60px}.small-login-btn{padding:5px 10px}}
+
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div>🏡</div>
+      <h2>Peth Village Portal</h2>
+      <p>Latur Taluka · Latur District · Maharashtra</p>
+    </div>
+    <div class="login-tabs">
+      <div class="login-tab active" onclick="setLoginRole('admin')">👑 Admin</div>
+      <div class="login-tab" onclick="setLoginRole('gp')">🏛️ GP Member</div>
+      <div class="login-tab" onclick="setLoginRole('villager')">👤 Villager</div>
+    </div>
+    <div class="login-error" id="loginError">❌ Invalid ID or Password. Please try again.</div>
+    <div class="form-group">
+      <label>User ID</label>
+      <input type="text" id="loginId" placeholder="Enter your User ID" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" onclick="doLogin()">🔓 Login</button>
+    <button class="guest-btn" onclick="closeLoginModal()">✕ Close</button>
+    <div class="login-quick"><button onclick="quickFill('admin')">Admin</button><button onclick="quickFill('gp')">GP Member</button><button onclick="quickFill('villager')">Villager</button></div>
+    <div style="margin-top:16px;padding:12px;background:var(--bg2);border-radius:10px;font-size:11px;color:var(--text3);line-height:1.8;">
+      <strong style="color:var(--text2);">Default Credentials:</strong><br>
+      👑 Admin: <code>admin</code> / <code>peth@admin2024</code><br>
+      🏛️ GP Member: <code>gp01</code> / <code>gp@peth01</code><br>
+      👤 Villager: <code>village01</code> / <code>peth2024</code>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+    🏛️ ग्रामपंचायत पेठ
+    <a href="https://aaplesarkar.mahaonline.gov.in" target="_blank">Aaple Sarkar</a>
+    <a href="https://egramswaraj.gov.in" target="_blank">e-Gram Swaraj</a>
+    <a href="https://mahabhumi.gov.in" target="_blank">7/12</a>
+    <a href="https://wa.me/+91XXXXXXXXXX" target="_blank" style="background:rgba(37,211,102,.3);padding:1px 8px;border-radius:8px;">📲 WhatsApp</a>
+  </div>
+  <div class="topbar-right">
+    <input id="searchInput" placeholder="🔍 Search..." onkeyup="siteSearch(this.value)" onblur="setTimeout(()=>closeSearch(),200)">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">🇮🇳 मराठी</button>
+    <span class="live-time" id="liveTime">--:--:--</span>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+    <button class="small-login-btn" onclick="openLoginModal()" id="loginTopBtn">🔐 Login</button>
+    <button class="user-badge" onclick="showPage('admin')" id="userBadge" style="display:none;">👑 Admin</button>
+    <button class="user-badge" id="logoutBtn" onclick="doLogout()" style="background:rgba(231,76,60,.3);display:none;">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div id="searchOverlay">
+  <div style="font-weight:700;margin-bottom:8px;color:var(--text);font-size:13px;">🔍 Results</div>
+  <div id="searchResults" style="font-size:12px;color:var(--text2);"></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="village-emblem">🏡</div>
+    <div class="village-marathi" id="hdr-marathi">पेठ गाव</div>
+    <div class="village-eng" id="hdr-eng">Peth Village</div>
+    <div class="village-tag" id="hdr-tag">Latur Taluka · Latur District · Maharashtra</div>
+    <div class="header-badges">
+      <span class="badge">📍 PIN: 413531</span>
+      <span class="badge">👥 Pop: 2,196</span>
+      <span class="badge">🗺️ 673 Ha</span>
+      <span class="badge">📞 STD: 02382</span>
+      <span class="badge">🏛️ Gram Panchayat</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner" id="mainNav">
+    <div class="nav-tab active" onclick="showPage('home')">🏠 Home</div>
+    <div class="nav-tab" onclick="showPage('about')">📖 About</div>
+    <div class="nav-tab" onclick="showPage('citizen')">📝 Complaints</div>
+    <div class="nav-tab" onclick="showPage('noticeboard')">📢 Notices</div>
+    <div class="nav-tab" onclick="showPage('schemes')">🌾 Schemes</div>
+    <div class="nav-tab" onclick="showPage('social')">📸 Social</div>
+    <div class="nav-tab" onclick="showPage('weather')">🌤️ Weather</div>
+    <div class="nav-tab admin-only" onclick="showPage('admin')" style="display:none;color:#F4C875;">⚙️ Admin</div>
+    <div class="nav-tab" onclick="toggleMoreMenu()">☰ More</div>
+  </div>
+</nav>
+<div id="moreMenu" class="more-menu">
+  <button onclick="showPage('census');toggleMoreMenu(false)">📊 Census</button>
+  <button onclick="showPage('geography');toggleMoreMenu(false)">🗺️ Geography</button>
+  <button onclick="showPage('connectivity');toggleMoreMenu(false)">🚌 Connectivity</button>
+  <button onclick="showPage('politics');toggleMoreMenu(false)">🗳️ Politics</button>
+  <button onclick="showPage('education');toggleMoreMenu(false)">📚 Edu & Health</button>
+  <button onclick="showPage('emergency');toggleMoreMenu(false)">🚨 Emergency</button>
+  <button onclick="showPage('water');toggleMoreMenu(false)">💧 Water & Power</button>
+  <button onclick="showPage('documents');toggleMoreMenu(false)">📋 Documents</button>
+  <button onclick="showPage('mandi');toggleMoreMenu(false)">📈 Mandi</button>
+  <button onclick="showPage('farmers2');toggleMoreMenu(false)">🌾 Farmer Hub</button>
+  <button onclick="showPage('community');toggleMoreMenu(false)">👥 Community</button>
+  <button onclick="showPage('women');toggleMoreMenu(false)">👩 Mahila</button>
+  <button onclick="showPage('health2');toggleMoreMenu(false)">🏥 Health</button>
+  <button onclick="showPage('environment');toggleMoreMenu(false)">🌱 Environment</button>
+  <button onclick="showPage('economy');toggleMoreMenu(false)">💰 Economy</button>
+  <button onclick="showPage('services');toggleMoreMenu(false)">🔧 Services</button>
+  <button onclick="showPage('events');toggleMoreMenu(false)">🎉 Events</button>
+  <button onclick="showPage('welfare');toggleMoreMenu(false)">🤝 Welfare</button>
+  <button onclick="showPage('culture');toggleMoreMenu(false)">🏛️ Culture</button>
+  <button onclick="showPage('youth');toggleMoreMenu(false)">🧒 Youth</button>
+  <button onclick="showPage('transparency');toggleMoreMenu(false)">📊 Budget</button>
+  <button onclick="showPage('portals');toggleMoreMenu(false)">🔗 Portals</button>
+  <button onclick="showPage('nearby');toggleMoreMenu(false)">🏘️ Nearby</button>
+  <button onclick="showPage('howto');toggleMoreMenu(false)">✏️ How to Edit</button>
+</div>
+
+
+<!-- ===== CREATE POST MODAL ===== -->
+<div id="postModal">
+  <div class="modal-box">
+    <h3>✍️ Create New Post</h3>
+    <input class="modal-input" id="postTitle" placeholder="Post Title...">
+    <select class="modal-input" id="postType">
+      <option value="📢 POST">📢 Post</option>
+      <option value="🎉 EVENT">🎉 Event</option>
+      <option value="🌾 UPDATE">🌾 Village Update</option>
+      <option value="🏛️ GP UPDATE">🏛️ GP Update</option>
+    </select>
+    <input class="modal-input" id="postEmoji" placeholder="Emoji for image (e.g. 🛣️)">
+    <textarea class="modal-input" id="postDesc" placeholder="Description..."></textarea>
+    <input class="modal-input" id="postDate" placeholder="Date (e.g. Apr 2026)">
+    <select class="modal-input" id="postTarget">
+      <option value="social">📸 Social Corner</option>
+      <option value="noticeboard">📢 Notice Board</option>
+    </select>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closePostModal()">Cancel</button>
+      <button class="modal-btn primary" onclick="submitPost()">📤 Publish Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: HOME ===== -->
+<div class="page active" id="page-home">
+  <div id="admin-toolbar-home" class="admin-toolbar">
+    <span class="atool-label">⚙️ Admin Edit:</span>
+    <span class="atool-label" style="margin-left:8px;">Font Size:</span>
+    <div class="font-size-ctrl">
+      <button onclick="changeFontSize(-1)">−</button>
+      <span id="fontSizeDisplay">14px</span>
+      <button onclick="changeFontSize(1)">+</button>
+    </div>
+    <span class="atool-label" style="margin-left:8px;">Theme Color:</span>
+    <input type="color" class="color-pick" value="#E8612C" onchange="changeAccentColor(this.value)" title="Change accent color">
+    <button class="atool-btn" onclick="toggleEditMode()">✏️ Toggle Edit Mode</button>
+    <button class="atool-btn" onclick="saveChanges()">💾 Save Changes</button>
+    <button class="atool-btn danger" onclick="resetChanges()">↩️ Reset</button>
+  </div>
+
+  <div class="hero-banner">
+    <div style="font-size:60px;">🌾</div>
+    <div class="hero-text">
+      <h2 class="editable-text" id="home-heading">Welcome to Peth Village</h2>
+      <p class="editable-text" id="home-desc">Nestled 9 km south of Latur city, Peth is a vibrant agricultural village in the heart of Marathwada. Known for strong community spirit, fertile black cotton soil, and rich cultural heritage.</p>
+      <div style="margin-top:12px;">
+        <a href="#" class="quick-link" onclick="showPage('about')">📖 History</a>
+        <a href="#" class="quick-link" onclick="showPage('schemes')">🌾 Schemes</a>
+        <a href="#" class="quick-link" onclick="showPage('emergency')">🚨 Emergency</a>
+        <a href="#" class="quick-link" onclick="showPage('mandi')">📈 Mandi</a>
+        <a href="#" class="quick-link" onclick="showPage('weather')">🌤️ Weather</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">📌 Village at a Glance</div>
+  <div class="divider"></div>
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="stat-card"><div class="stat-num editable-text">2,196</div><div class="stat-label">Total Population</div></div>
+    <div class="stat-card green"><div class="stat-num editable-text">413</div><div class="stat-label">Total Households</div></div>
+    <div class="stat-card gold"><div class="stat-num editable-text">673</div><div class="stat-label">Area (Hectares)</div></div>
+    <div class="stat-card"><div class="stat-num editable-text">68.8%</div><div class="stat-label">Literacy Rate</div></div>
+  </div>
+
+  <div class="section-title">🗺️ Village Location</div>
+  <div class="divider"></div>
+  <div style="border-radius:14px;overflow:hidden;border:2px solid var(--border);margin-bottom:24px;">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15120.2!2d76.5847!3d17.9863!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc8c3b5e6f6e6f7%3A0x0!2sPeth%2C%20Latur%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1713000000000" width="100%" height="360" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <div class="section-title">🏛️ Village Profile</div>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div class="card">
+      <table class="info-table">
+        <tr><td>Village Name</td><td class="editable-text">Peth (पेठ)</td></tr>
+        <tr><td>Taluka</td><td class="editable-text">Latur</td></tr>
+        <tr><td>District</td><td class="editable-text">Latur</td></tr>
+        <tr><td>State</td><td>Maharashtra</td></tr>
+        <tr><td>Division</td><td>Aurangabad (Marathwada)</td></tr>
+        <tr><td>PIN Code</td><td class="editable-text">413531</td></tr>
+        <tr><td>STD Code</td><td class="editable-text">02382</td></tr>
+        <tr><td>Post Office</td><td class="editable-text">Tilaknagar Latur</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <table class="info-table">
+        <tr><td>Census Code</td><td class="editable-text">560178</td></tr>
+        <tr><td>Total Area</td><td class="editable-text">673.35 Hectares</td></tr>
+        <tr><td>Distance to Latur</td><td class="editable-text">9 km (South)</td></tr>
+        <tr><td>Languages</td><td class="editable-text">Marathi, Urdu, Hindi</td></tr>
+        <tr><td>Region</td><td>Marathwada</td></tr>
+        <tr><td>Administration</td><td>Gram Panchayat</td></tr>
+        <tr><td>Distance Mumbai</td><td class="editable-text">463 km</td></tr>
+        <tr><td>Distance Pune</td><td class="editable-text">320 km</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ABOUT ===== -->
+<div class="page" id="page-about">
+  <div id="admin-toolbar-about" class="admin-toolbar">
+    <span class="atool-label">⚙️ Edit About Page:</span>
+    <button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Texts</button>
+    <button class="atool-btn" onclick="saveChanges()">💾 Save</button>
+  </div>
+  <div class="about-hero">
+    <div style="font-size:52px;margin-bottom:8px;">🕌</div>
+    <h2 class="editable-text">About Peth Village</h2>
+    <p class="editable-text">A land of resilience and tradition — Peth has witnessed centuries of history, survived natural calamities, and emerged as a thriving rural community in the heart of Latur.</p>
+  </div>
+  <div class="section-title">📷 Village Gallery</div>
+  <div class="divider"></div>
+  <div class="gallery-grid" style="margin-bottom:24px;">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#E8912C22,#E8612C44);">🌾<div class="gallery-overlay">Agricultural Fields</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#13880822,#13880844);">🏛️<div class="gallery-overlay">Gram Panchayat Office</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1A274422,#1A274444);">🕍<div class="gallery-overlay">Village Temple</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#D4A01722,#D4A01744);">🏫<div class="gallery-overlay">Primary School</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#8B451322,#A0522D44);">🌅<div class="gallery-overlay">Peth at Sunrise</div></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#2D5A8E22,#2D5A8E44);">💧<div class="gallery-overlay">Village Water Tank</div></div>
+  </div>
+  <div class="section-title">📜 Village History Timeline</div>
+  <div class="divider"></div>
+  <div class="card" style="margin-bottom:24px;">
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">Ancient Era</div><div class="tl-text editable-text">Peth is believed to have been settled during the medieval period under the Bahmani Sultanate. The name "Peth" (पेठ) refers to a marketplace, suggesting it was a local trade hub.</div></div>
+      <div class="tl-item"><div class="tl-year">17th–18th Century</div><div class="tl-text editable-text">Under the Nizam of Hyderabad, the region was administered as Hyderabad State. Agriculture — jowar and cotton — became the backbone of the village economy.</div></div>
+      <div class="tl-item"><div class="tl-year">1948</div><div class="tl-text editable-text">After Indian independence, Peth became part of Marathwada under Bombay State. Modern governance began under the new administration.</div></div>
+      <div class="tl-item"><div class="tl-year">1960</div><div class="tl-text editable-text">With Maharashtra's formation, Peth was included in Latur district. The Green Revolution brought new agricultural practices to the village.</div></div>
+      <div class="tl-item"><div class="tl-year">1993</div><div class="tl-text editable-text">The Latur earthquake (6.2 magnitude) on September 30, 1993 caused damage. Post-earthquake reconstruction with government support helped the village rebuild.</div></div>
+      <div class="tl-item"><div class="tl-year">2000s–Present</div><div class="tl-text editable-text">Major infrastructure development: roads, solar lights, JJM water connections, digital connectivity. Peth is now a model village in Latur Taluka.</div></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🎉 Festivals</h4><div class="chip-wrap"><div class="chip">Diwali</div><div class="chip">Holi</div><div class="chip">Ganesh Chaturthi</div><div class="chip">Eid</div><div class="chip">Navaratri</div><div class="chip">Makar Sankranti</div><div class="chip">Ambedkar Jayanti</div><div class="chip">Maharashtra Din</div></div></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🏺 Local Culture</h4><table class="info-table"><tr><td>Main Crop</td><td class="editable-text">Sorghum, Soybean, Tur</td></tr><tr><td>Folk Art</td><td>Lavani, Tamasha</td></tr><tr><td>Cuisine</td><td>Jowar Bhakri, Pithla</td></tr><tr><td>Community</td><td>Maratha, Mali, Dhangar</td></tr></table></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CENSUS ===== -->
+<div class="page" id="page-census">
+  <div class="section-title">📊 Census 2011 – Peth Village</div>
+  <p class="section-subtitle">Census Code: 560178 | Official Census of India 2011 data</p>
+  <div class="divider"></div>
+  <div id="admin-toolbar-census" class="admin-toolbar"><span class="atool-label">⚙️ Edit Census:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Numbers</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="stat-card"><div class="stat-num editable-text">2,196</div><div class="stat-label">Total Population</div></div>
+    <div class="stat-card green"><div class="stat-num editable-text">1,135</div><div class="stat-label">Male Population</div></div>
+    <div class="stat-card"><div class="stat-num editable-text">1,061</div><div class="stat-label">Female Population</div></div>
+    <div class="stat-card gold"><div class="stat-num editable-text">413</div><div class="stat-label">Total Houses</div></div>
+    <div class="stat-card green"><div class="stat-num editable-text">935</div><div class="stat-label">Sex Ratio</div></div>
+    <div class="stat-card"><div class="stat-num editable-text">68.8%</div><div class="stat-label">Literacy Rate</div></div>
+    <div class="stat-card gold"><div class="stat-num editable-text">~280</div><div class="stat-label">SC Population</div></div>
+    <div class="stat-card"><div class="stat-num editable-text">~870</div><div class="stat-label">Working Population</div></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">📈 Demographic Indicators</h3>
+    <div class="progress-wrap"><div class="progress-label"><span>Overall Literacy Rate</span><span>68.8%</span></div><div class="progress-bar"><div class="progress-fill" data-width="68.8"></div></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span>Male Literacy Rate</span><span>73.2%</span></div><div class="progress-bar"><div class="progress-fill" data-width="73.2" style="background:var(--green);"></div></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span>Female Literacy Rate</span><span>64.0%</span></div><div class="progress-bar"><div class="progress-fill" data-width="64" style="background:var(--gold);"></div></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span>Female Population Share</span><span>48.3%</span></div><div class="progress-bar"><div class="progress-fill" data-width="48.3" style="background:#8E44AD;"></div></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span>Agricultural Workforce</span><span>~60%</span></div><div class="progress-bar"><div class="progress-fill" data-width="60" style="background:var(--green);"></div></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span>JJM Connections (2026)</span><span>65%</span></div><div class="progress-bar"><div class="progress-fill" data-width="65" style="background:#2980B9;"></div></div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: GEOGRAPHY ===== -->
+<div class="page" id="page-geography">
+  <div class="section-title">🗺️ Geography of Peth</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-geo" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🏞️</div><h4 style="font-weight:700;margin-bottom:6px;">Rivers & Water</h4><p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">The Tirna River flows through Latur district. Man River irrigation project nearby. Seasonal streams replenish groundwater. Several farm ponds serve agricultural needs.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🛣️</div><h4 style="font-weight:700;margin-bottom:6px;">Highways</h4><p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">NH-61 (Latur–Solapur) passes nearby. SH-9 connects Latur to Ausa. Latur–Ausa Road runs through village boundary giving excellent connectivity.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🧭</div><h4 style="font-weight:700;margin-bottom:6px;">Surrounding Talukas</h4><p style="font-size:12px;color:var(--text3);line-height:1.7;"><strong>N:</strong> Renapur · <strong>S:</strong> Ausa · <strong>E:</strong> Shirur Anantpal · <strong>W:</strong> Nilanga</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🏙️</div><h4 style="font-weight:700;margin-bottom:6px;">Nearby Cities</h4><p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">Latur: 9 km | Nilanga: 35 km | Osmanabad: 75 km | Solapur: 115 km | Hyderabad: 195 km | Pune: 320 km | Mumbai: 463 km</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">⛰️</div><h4 style="font-weight:700;margin-bottom:6px;">Elevation & Terrain</h4><p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">~540–560 metres above sea level on Deccan Plateau. Black cotton (regur) soil — ideal for dryland farming. Balaghat plateau range to the south.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">📐</div><h4 style="font-weight:700;margin-bottom:6px;">Land Use</h4><p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">Total: 673.35 ha. ~80% agriculture. Kharif: soybean, tur. Rabi: wheat, gram. 8–10% settlement. Remaining common land.</p></div>
+  </div>
+  <div style="border-radius:14px;overflow:hidden;border:2px solid var(--border);">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15120.2!2d76.5847!3d17.9863!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc8c3b5e6f6e6f7%3A0x0!2sPeth%2C%20Latur%2C%20Maharashtra!5e1!3m2!1sen!2sin!4v1713000000000" width="100%" height="380" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- ===== PAGE: CONNECTIVITY ===== -->
+<div class="page" id="page-connectivity">
+  <div class="section-title">🚌 Connectivity</div>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="route-card"><h4 style="font-weight:700;margin-bottom:10px;font-size:15px;">🚗 Road Routes</h4>
+      <div class="route-item"><span>Latur City</span><span class="editable-text">9 km</span></div>
+      <div class="route-item"><span>Ausa (SH-9)</span><span class="editable-text">22 km</span></div>
+      <div class="route-item"><span>Nilanga</span><span class="editable-text">35 km</span></div>
+      <div class="route-item"><span>Solapur (NH-61)</span><span class="editable-text">115 km</span></div>
+      <div class="route-item"><span>Hyderabad</span><span class="editable-text">195 km</span></div>
+      <div class="route-item"><span>Pune</span><span class="editable-text">320 km</span></div>
+      <div class="route-item"><span>Mumbai</span><span class="editable-text">463 km</span></div>
+    </div>
+    <div class="route-card rail"><h4 style="font-weight:700;margin-bottom:10px;font-size:15px;">🚂 Railway</h4>
+      <div class="route-item"><span>Latur Road Station</span><span>9 km</span></div>
+      <div class="route-item"><span>Train to Pune</span><span>~5.5 hrs</span></div>
+      <div class="route-item"><span>Train to Mumbai</span><span>~9–11 hrs</span></div>
+      <div class="route-item"><span>Train to Hyderabad</span><span>~4 hrs</span></div>
+      <div class="route-item"><span>Train to Solapur</span><span>~2 hrs</span></div>
+      <div class="route-item"><span>Zone</span><span>South Central Rly</span></div>
+    </div>
+    <div class="route-card air"><h4 style="font-weight:700;margin-bottom:10px;font-size:15px;">✈️ Air</h4>
+      <div class="route-item"><span>Latur Airport</span><span>12 km</span></div>
+      <div class="route-item"><span>Latur→Mumbai</span><span>~1 hr</span></div>
+      <div class="route-item"><span>Hyd Airport</span><span>195 km</span></div>
+      <div class="route-item"><span>Pune Airport</span><span>320 km</span></div>
+      <div class="route-item"><span>UDAN Route</span><span>Latur–Mumbai</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: POLITICS ===== -->
+<div class="page" id="page-politics">
+  <div class="section-title">🗳️ Politics & Administration</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-politics" class="admin-toolbar"><span class="atool-label">⚙️ Edit Politics:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Names</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="pol-card"><div class="pol-person"><div class="pol-avatar">👤</div><div><div class="pol-name editable-text">Sarpanch Name Here</div><div class="pol-role">Head of Gram Panchayat, Peth</div></div></div><span class="pol-party-badge" style="background:var(--saffron);color:#fff;">Gram Panchayat</span><p style="font-size:12px;color:var(--text3);margin-top:8px;" class="editable-text">Elected every 5 years. Oversees local development, water supply, sanitation, roads and public welfare within Peth.</p></div>
+    <div class="pol-card"><div class="pol-person"><div class="pol-avatar">🏛️</div><div><div class="pol-name editable-text">MLA Name Here</div><div class="pol-role">Maharashtra Legislative Assembly</div></div></div><span class="pol-party-badge" style="background:#0033A0;color:#fff;">Latur City Vidhan Sabha</span><p style="font-size:12px;color:var(--text3);margin-top:8px;" class="editable-text">Peth falls under Latur City Vidhan Sabha. MLA represents villagers in state legislature.</p></div>
+    <div class="pol-card"><div class="pol-person"><div class="pol-avatar">🇮🇳</div><div><div class="pol-name editable-text">MP Name Here</div><div class="pol-role">Parliament of India</div></div></div><span class="pol-party-badge" style="background:var(--green);color:#fff;">Latur Lok Sabha</span><p style="font-size:12px;color:var(--text3);margin-top:8px;" class="editable-text">Member of Parliament for Latur Lok Sabha constituency. Drives central government schemes.</p></div>
+    <div class="pol-card">
+      <h4 style="font-weight:700;margin-bottom:10px;">🏛️ GP Structure</h4>
+      <div class="grid-3">
+        <div class="icon-card"><div class="ico">👑</div><h4>Sarpanch</h4><p>Elected head. 5-year term.</p></div>
+        <div class="icon-card"><div class="ico">🤝</div><h4>Upa-Sarpanch</h4><p>Deputy leader.</p></div>
+        <div class="icon-card"><div class="ico">📋</div><h4>Ward Members</h4><p>7 elected members.</p></div>
+        <div class="icon-card"><div class="ico">📝</div><h4>Gram Sevak</h4><p>Govt. appointed secretary.</p></div>
+        <div class="icon-card"><div class="ico">⚖️</div><h4>Talathi</h4><p>Revenue officer.</p></div>
+        <div class="icon-card"><div class="ico">💰</div><h4>Gram Sabha</h4><p>All voters. Meets 2x yearly.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: EDUCATION ===== -->
+<div class="page" id="page-education">
+  <div class="section-title">📚 Education & Health</div>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🏫</div><h4 style="font-weight:700;margin-bottom:6px;">ZP Primary School</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">Classes I–IV. Mid-day meal scheme. ~120–150 students. Teachers from ZP cadre.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">📖</div><h4 style="font-weight:700;margin-bottom:6px;">Upper Primary School</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">Classes V–VII. Secondary education (VIII–X) in Latur city. Accessible by bus.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🎓</div><h4 style="font-weight:700;margin-bottom:6px;">Higher Education</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">SRTM University, Govt. Polytechnic, Medical College in Latur (9 km).</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">📚</div><h4 style="font-weight:700;margin-bottom:6px;">Anganwadi Centre</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">1 Anganwadi. 28 children enrolled. Nutrition, health check-ups, early education.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🏥</div><h4 style="font-weight:700;margin-bottom:6px;">Sub-Health Centre</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">Basic medical care, ANC check-ups, immunization. ANM visits regularly.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">💊</div><h4 style="font-weight:700;margin-bottom:6px;">PHC & Hospital</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">PHC in Latur (9 km). District Govt. Hospital for specialist care. Latur Civil Hospital: 02382-220210.</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: SCHEMES ===== -->
+<div class="page" id="page-schemes">
+  <div class="about-hero"><div style="font-size:48px;margin-bottom:8px;">🌾</div><h2>Farmer Welfare Schemes</h2><p>Central & Maharashtra State Government schemes to support farmers of Peth. Know your benefits!</p></div>
+  <div class="section-title">🇮🇳 Central Schemes</div>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="scheme-card"><span class="scheme-tag">💰 Income</span><h4>PM-KISAN</h4><p>₹6,000/year in 3 installments. Register: pmkisan.gov.in | Helpline: 155261</p></div>
+    <div class="scheme-card orange"><span class="scheme-tag">🛡️ Insurance</span><h4>PMFBY Crop Insurance</h4><p>Covers drought, flood, hailstorm. Premium: 2% Kharif, 1.5% Rabi. Register through bank.</p></div>
+    <div class="scheme-card gold"><span class="scheme-tag">💧 Irrigation</span><h4>PM Krishi Sinchayee (PMKSY)</h4><p>55% subsidy for drip/sprinkler irrigation. Farm pond construction support.</p></div>
+    <div class="scheme-card"><span class="scheme-tag">🧪 Soil</span><h4>Soil Health Card</h4><p>Free soil testing. Crop-wise nutrient recommendations. Collect from Agriculture Office.</p></div>
+    <div class="scheme-card orange"><span class="scheme-tag">🏦 Credit</span><h4>Kisan Credit Card (KCC)</h4><p>Revolving credit up to ₹3 lakh at 4% interest. Apply at any bank in Latur.</p></div>
+    <div class="scheme-card gold"><span class="scheme-tag">☀️ Solar</span><h4>PM Kusum (Solar Pump)</h4><p>Solar pumps at 90% subsidy replacing diesel pumps. Apply: District Agriculture Office.</p></div>
+  </div>
+  <div class="section-title">🟠 Maharashtra State Schemes</div>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div class="scheme-card"><span class="scheme-tag">💵 Debt</span><h4>Farm Loan Waiver</h4><p>Mahatma Jyotirao Phule Shetkari Karz Mukti Yojana. Waiver up to ₹2 lakh. Check status.</p></div>
+    <div class="scheme-card orange"><span class="scheme-tag">🌱 Horticulture</span><h4>Bhausaheb Fundkar Scheme</h4><p>50–90% subsidy for mango, pomegranate plantation. Apply: Agriculture Dept, Latur.</p></div>
+    <div class="scheme-card gold"><span class="scheme-tag">☀️ Solar</span><h4>Mukhyamantri Saur Krishi Pump</h4><p>3HP & 5HP solar pumps at 90–95% subsidy for Marathwada farmers.</p></div>
+    <div class="scheme-card"><span class="scheme-tag">📦 Market</span><h4>e-NAM Market Platform</h4><p>Sell produce online at best price. Connected to Latur APMC. Register at agriculture office.</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: NOTICE BOARD ===== -->
+<div class="page" id="page-noticeboard">
+  <div class="section-title">📢 Notice Board</div>
+  <p class="section-subtitle">Official announcements from Gram Panchayat Peth</p>
+  <div class="divider"></div>
+  <div id="gp-toolbar-notice" class="gp-toolbar">
+    <span style="color:#fff;font-size:11px;font-weight:700;">🏛️ GP / Admin Tools:</span>
+    <button class="atool-btn" onclick="openPostModal('noticeboard')">📝 Create Notice</button>
+    <button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Existing</button>
+  </div>
+  <div id="noticeboard-posts">
+    <div class="notice-card" style="border-left-color:var(--saffron);">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span style="background:rgba(232,97,44,.15);color:var(--saffron);padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">📋 MEETING</span>
+        <span style="font-size:11px;color:var(--text3);">📅 25 April 2026</span>
+      </div>
+      <h4 style="font-size:14px;font-weight:700;margin:8px 0 5px;" class="editable-text">Gram Sabha Meeting – Q1 2026</h4>
+      <p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">Special Gram Sabha on Saturday 25 April 2026 at 10:00 AM at GP office. Agenda: Budget, JJM progress, road work. All villagers requested to attend.</p>
+      <div style="margin-top:8px;font-size:11px;color:var(--text3);">📍 GP Office, Peth | 🕙 10:00 AM</div>
+    </div>
+    <div class="notice-card" style="border-left-color:var(--green);">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span style="background:rgba(19,136,8,.15);color:var(--green);padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">💰 SCHEME</span>
+        <span style="font-size:11px;color:var(--text3);">📅 20 April 2026</span>
+      </div>
+      <h4 style="font-size:14px;font-weight:700;margin:8px 0 5px;" class="editable-text">PM-KISAN 19th Installment Released</h4>
+      <p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">₹2,000 installment released. Farmers not receiving should check Aadhaar-bank linking. Visit pmkisan.gov.in or Gram Sevak.</p>
+    </div>
+    <div class="notice-card" style="border-left-color:#E74C3C;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span style="background:rgba(231,76,60,.15);color:#E74C3C;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">⚠️ ALERT</span>
+        <span style="font-size:11px;color:var(--text3);">📅 10 April 2026</span>
+      </div>
+      <h4 style="font-size:14px;font-weight:700;margin:8px 0 5px;" class="editable-text">Water Supply Break – 12–14 April</h4>
+      <p style="font-size:12px;color:var(--text3);line-height:1.7;" class="editable-text">Pipeline maintenance. Supply suspended 12–14 April. Store water. Tanker: Contact GP office.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: EMERGENCY ===== -->
+<div class="page" id="page-emergency">
+  <div class="about-hero" style="background:linear-gradient(135deg,#C0392B,#E74C3C);">
+    <div style="font-size:48px;margin-bottom:8px;">🚨</div>
+    <h2>Emergency Contacts</h2>
+    <p>Save these numbers. In an emergency every second counts.</p>
+  </div>
+  <div style="text-align:right;margin-bottom:14px;"><button onclick="window.print()" style="background:var(--saffron);color:#fff;border:none;padding:8px 18px;border-radius:20px;cursor:pointer;font-size:12px;font-family:var(--font-family);">🖨️ Print</button></div>
+  <div id="admin-toolbar-emergency" class="admin-toolbar"><span class="atool-label">⚙️ Edit Contacts:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Numbers</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-4" style="margin-bottom:24px;">
+    <a href="tel:112" class="card" style="text-align:center;text-decoration:none;border-top:4px solid #E74C3C;"><div style="font-size:36px;">🚔</div><div style="font-size:26px;font-weight:800;color:#E74C3C;font-family:'Playfair Display',serif;">112</div><div style="font-size:11px;color:var(--text3);">Police/Emergency</div></a>
+    <a href="tel:108" class="card" style="text-align:center;text-decoration:none;border-top:4px solid #E74C3C;"><div style="font-size:36px;">🚑</div><div style="font-size:26px;font-weight:800;color:#E74C3C;font-family:'Playfair Display',serif;">108</div><div style="font-size:11px;color:var(--text3);">Ambulance</div></a>
+    <a href="tel:101" class="card" style="text-align:center;text-decoration:none;border-top:4px solid #E74C3C;"><div style="font-size:36px;">🚒</div><div style="font-size:26px;font-weight:800;color:#E74C3C;font-family:'Playfair Display',serif;">101</div><div style="font-size:11px;color:var(--text3);">Fire Brigade</div></a>
+    <a href="tel:1090" class="card" style="text-align:center;text-decoration:none;border-top:4px solid var(--saffron);"><div style="font-size:36px;">👩</div><div style="font-size:26px;font-weight:800;color:var(--saffron);font-family:'Playfair Display',serif;">1090</div><div style="font-size:11px;color:var(--text3);">Women Helpline</div></a>
+    <a href="tel:1098" class="card" style="text-align:center;text-decoration:none;border-top:4px solid var(--green);"><div style="font-size:36px;">👶</div><div style="font-size:26px;font-weight:800;color:var(--green);font-family:'Playfair Display',serif;">1098</div><div style="font-size:11px;color:var(--text3);">Child Helpline</div></a>
+    <a href="tel:155261" class="card" style="text-align:center;text-decoration:none;border-top:4px solid var(--navy);"><div style="font-size:36px;">🌾</div><div style="font-size:26px;font-weight:800;color:var(--navy);font-family:'Playfair Display',serif;">155261</div><div style="font-size:11px;color:var(--text3);">PM-KISAN Help</div></a>
+    <a href="tel:1912" class="card" style="text-align:center;text-decoration:none;border-top:4px solid #8E44AD;"><div style="font-size:36px;">⚡</div><div style="font-size:26px;font-weight:800;color:#8E44AD;font-family:'Playfair Display',serif;">1912</div><div style="font-size:11px;color:var(--text3);">MSEDCL Electricity</div></a>
+    <a href="tel:1916" class="card" style="text-align:center;text-decoration:none;border-top:4px solid #2980B9;"><div style="font-size:36px;">💧</div><div style="font-size:26px;font-weight:800;color:#2980B9;font-family:'Playfair Display',serif;">1916</div><div style="font-size:11px;color:var(--text3);">Water Complaint</div></a>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;color:var(--saffron);">🏛️ Village Administration</h4>
+      <table class="info-table">
+        <tr><td>Sarpanch</td><td><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);font-weight:700;" class="editable-text">+91 XXXX-XXXXXX</a></td></tr>
+        <tr><td>Gram Sevak</td><td><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);font-weight:700;" class="editable-text">+91 XXXX-XXXXXX</a></td></tr>
+        <tr><td>Talathi</td><td><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);font-weight:700;" class="editable-text">+91 XXXX-XXXXXX</a></td></tr>
+        <tr><td>GP Office</td><td><a href="tel:02382XXXXXX" style="color:var(--saffron);font-weight:700;" class="editable-text">02382-XXXXXX</a></td></tr>
+      </table>
+    </div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;color:#E74C3C;">🚔 Police & Medical</h4>
+      <table class="info-table">
+        <tr><td>Latur City Police</td><td><a href="tel:02382220533" style="color:#E74C3C;font-weight:700;">02382-220533</a></td></tr>
+        <tr><td>Latur SP Office</td><td><a href="tel:02382220100" style="color:#E74C3C;font-weight:700;">02382-220100</a></td></tr>
+        <tr><td>Civil Hospital</td><td><a href="tel:02382220210" style="color:var(--green);font-weight:700;">02382-220210</a></td></tr>
+        <tr><td>Collector Office</td><td><a href="tel:02382220111" style="color:var(--gold);font-weight:700;">02382-220111</a></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: WATER & POWER ===== -->
+<div class="page" id="page-water">
+  <div class="section-title">💧 Water & Electricity Schedule</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-water" class="admin-toolbar"><span class="atool-label">⚙️ Edit Schedule:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Timings</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div class="card" style="border-top:4px solid #2980B9;">
+      <h3 style="font-size:16px;font-weight:700;color:#2980B9;margin-bottom:14px;">💧 Water Supply Schedule</h3>
+      <table class="info-table">
+        <tr><td>Monday–Friday</td><td style="color:#2980B9;font-weight:700;" class="editable-text">6:00 AM – 8:00 AM</td></tr>
+        <tr><td>Saturday</td><td style="color:#2980B9;font-weight:700;" class="editable-text">6:00 AM – 9:00 AM</td></tr>
+        <tr><td>Sunday</td><td style="color:#2980B9;font-weight:700;" class="editable-text">7:00 AM – 9:00 AM</td></tr>
+        <tr><td>JJM Progress</td><td style="color:var(--green);font-weight:700;">65% Connected</td></tr>
+        <tr><td>Tanker Booking</td><td><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);" class="editable-text">+91 XXXX-XXXXXX</a></td></tr>
+      </table>
+    </div>
+    <div class="card" style="border-top:4px solid #F39C12;">
+      <h3 style="font-size:16px;font-weight:700;color:#F39C12;margin-bottom:14px;">⚡ Electricity Schedule</h3>
+      <table class="info-table">
+        <tr><td>Agricultural Feeder</td><td style="color:#F39C12;font-weight:700;" class="editable-text">8 hrs/day</td></tr>
+        <tr><td>Domestic Supply</td><td style="color:#F39C12;font-weight:700;" class="editable-text">20 hrs/day avg.</td></tr>
+        <tr><td>Load Shedding Time</td><td style="color:#F39C12;font-weight:700;" class="editable-text">2 PM – 4 PM</td></tr>
+        <tr><td>Solar Street Lights</td><td style="color:var(--green);font-weight:700;">42 Installed ✅</td></tr>
+        <tr><td>MSEDCL Complaint</td><td><a href="tel:1912" style="color:#8E44AD;font-weight:700;">1912</a></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: DOCUMENTS ===== -->
+<div class="page" id="page-documents">
+  <div class="section-title">📋 Document Helper</div>
+  <p class="section-subtitle">Step-by-step guide to get all important government documents</p>
+  <div class="divider"></div>
+  <div style="display:grid;gap:14px;">
+    <div class="card" style="border-left:5px solid var(--saffron);"><h4 style="font-weight:700;color:var(--saffron);margin-bottom:8px;">📄 7/12 Utara – Online: mahabhumi.gov.in → District: Latur → Taluka: Latur → Village: Peth → Enter Survey No. → Free Download</h4><div class="chip-wrap"><div class="chip">Aadhaar</div><div class="chip">Survey Number</div><div class="chip">Mobile Number</div></div><p style="font-size:11px;color:var(--text3);margin-top:6px;">💰 Free online | ₹15 at CSC</p></div>
+    <div class="card" style="border-left:5px solid var(--green);"><h4 style="font-weight:700;color:var(--green);margin-bottom:8px;">📄 Caste Certificate – aaplesarkar.mahaonline.gov.in → Login → Apply for Caste Certificate → Upload Documents → 15 days</h4><div class="chip-wrap"><div class="chip">Aadhaar</div><div class="chip">Ration Card</div><div class="chip">Father's Caste Cert</div><div class="chip">School LC</div><div class="chip">Passport Photo</div></div><p style="font-size:11px;color:var(--text3);margin-top:6px;">💰 Free</p></div>
+    <div class="card" style="border-left:5px solid var(--gold);"><h4 style="font-weight:700;color:var(--gold);margin-bottom:8px;">📄 Income Certificate – Tehsildar Office Latur OR Aaple Sarkar portal → 7–15 working days</h4><div class="chip-wrap"><div class="chip">Aadhaar</div><div class="chip">Ration Card</div><div class="chip">Self Declaration</div><div class="chip">Passport Photo</div></div><p style="font-size:11px;color:var(--text3);margin-top:6px;">💰 Free</p></div>
+    <div class="card" style="border-left:5px solid var(--navy);"><h4 style="font-weight:700;margin-bottom:8px;">📄 Birth/Death Certificate – Gram Panchayat Office, Peth → Same day or next day</h4><div class="chip-wrap"><div class="chip">Hospital Record</div><div class="chip">Parents' Aadhaar</div><div class="chip">Ration Card</div></div><p style="font-size:11px;color:var(--text3);margin-top:6px;">💰 Free within 21 days of birth | ₹5–20 later</p></div>
+    <div class="card" style="border-left:5px solid #8E44AD;"><h4 style="font-weight:700;margin-bottom:8px;">📄 Ration Card – rcms.mahafood.gov.in OR Tehsildar Office → 30 days</h4><div class="chip-wrap"><div class="chip">Aadhaar (all members)</div><div class="chip">Passport Photos</div><div class="chip">Address Proof</div><div class="chip">Income Proof</div></div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: MANDI ===== -->
+<div class="page" id="page-mandi">
+  <div class="section-title">📈 Mandi / Crop Prices</div>
+  <p class="section-subtitle" id="mandi-date-display">Latur APMC Market · Rates updated daily</p>
+  <div class="divider"></div>
+  <div id="admin-toolbar-mandi" class="admin-toolbar"><span class="atool-label">⚙️ Edit Prices:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Update Prices</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card" style="border-top:4px solid #F39C12;"><div style="font-size:24px;margin-bottom:4px;">🌱</div><div class="stat-num editable-text" style="font-size:20px;color:#F39C12;">₹4,200</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Soybean</div><div class="stat-label">per Quintal</div><div style="font-size:10px;color:var(--green);margin-top:4px;">▲ +₹80</div></div>
+    <div class="stat-card" style="border-top:4px solid var(--saffron);"><div style="font-size:24px;margin-bottom:4px;">🫘</div><div class="stat-num editable-text" style="font-size:20px;">₹6,800</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Tur Dal</div><div class="stat-label">per Quintal</div><div style="font-size:10px;color:#E74C3C;margin-top:4px;">▼ -₹50</div></div>
+    <div class="stat-card" style="border-top:4px solid var(--green);"><div style="font-size:24px;margin-bottom:4px;">🌾</div><div class="stat-num editable-text" style="font-size:20px;color:var(--green);">₹2,350</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Jowar</div><div class="stat-label">per Quintal</div><div style="font-size:10px;color:var(--green);margin-top:4px;">▲ +₹20</div></div>
+    <div class="stat-card" style="border-top:4px solid var(--gold);"><div style="font-size:24px;margin-bottom:4px;">🌿</div><div class="stat-num editable-text" style="font-size:20px;color:var(--gold);">₹2,275</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Wheat</div><div class="stat-label">per Quintal (MSP)</div></div>
+    <div class="stat-card" style="border-top:4px solid #8E44AD;"><div style="font-size:24px;margin-bottom:4px;">🟤</div><div class="stat-num editable-text" style="font-size:20px;color:#8E44AD;">₹5,440</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Gram</div><div class="stat-label">per Quintal</div><div style="font-size:10px;color:var(--green);margin-top:4px;">▲ +₹30</div></div>
+    <div class="stat-card" style="border-top:4px solid #E74C3C;"><div style="font-size:24px;margin-bottom:4px;">🌙</div><div class="stat-num editable-text" style="font-size:20px;color:#E74C3C;">₹7,200</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Urad Dal</div><div class="stat-label">per Quintal</div></div>
+    <div class="stat-card" style="border-top:4px solid #2980B9;"><div style="font-size:24px;margin-bottom:4px;">🔵</div><div class="stat-num editable-text" style="font-size:20px;color:#2980B9;">₹4,600</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Moong</div><div class="stat-label">per Quintal</div><div style="font-size:10px;color:#E74C3C;margin-top:4px;">▼ -₹100</div></div>
+    <div class="stat-card" style="border-top:4px solid #27AE60;"><div style="font-size:24px;margin-bottom:4px;">🌻</div><div class="stat-num editable-text" style="font-size:20px;color:#27AE60;">₹5,800</div><div style="font-size:12px;font-weight:600;margin-top:2px;">Sunflower</div><div class="stat-label">per Quintal</div><div style="font-size:10px;color:var(--green);margin-top:4px;">▲ +₹60</div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: FARMER HUB ===== -->
+<div class="page" id="page-farmers2">
+  <div class="section-title">🌾 Farmer Hub</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-farmers" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Data</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-num editable-text">0 mm</div><div class="stat-label">This Month (Apr)</div></div>
+    <div class="stat-card green"><div class="stat-num editable-text">680 mm</div><div class="stat-label">Annual Normal</div></div>
+    <div class="stat-card gold"><div class="stat-num">Jun 15</div><div class="stat-label">Monsoon Expected</div></div>
+    <div class="stat-card"><div class="stat-num editable-text">3</div><div class="stat-label">Farm Ponds Built</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🐄 Vet Doctor Schedule</h4>
+      <table class="info-table">
+        <tr><td>Village Visits</td><td style="color:var(--green);font-weight:700;" class="editable-text">Tuesday & Friday</td></tr>
+        <tr><td>Time</td><td class="editable-text">10 AM – 1 PM</td></tr>
+        <tr><td>Location</td><td>Near Gram Panchayat</td></tr>
+        <tr><td>Doctor Contact</td><td class="editable-text"><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr>
+      </table>
+    </div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">💊 Vaccination Camps</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="padding:9px;background:rgba(19,136,8,.08);border-radius:8px;border-left:3px solid var(--green);"><div style="font-size:12px;font-weight:700;" class="editable-text">FMD Vaccine (खुरपका-मुंहपका)</div><div style="font-size:11px;color:var(--text3);" class="editable-text">📅 May 10, 2026 · 9 AM · GP Ground</div></div>
+        <div style="padding:9px;background:rgba(232,97,44,.08);border-radius:8px;border-left:3px solid var(--saffron);"><div style="font-size:12px;font-weight:700;" class="editable-text">HS Vaccine (घटसर्प)</div><div style="font-size:11px;color:var(--text3);" class="editable-text">📅 May 20, 2026 · 9 AM · GP Ground</div></div>
+        <div style="padding:9px;background:rgba(212,160,23,.08);border-radius:8px;border-left:3px solid var(--gold);"><div style="font-size:12px;font-weight:700;" class="editable-text">BQ Vaccine (एकटांग्या)</div><div style="font-size:11px;color:var(--text3);" class="editable-text">📅 June 5, 2026 · 9 AM · GP Ground</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: COMMUNITY ===== -->
+<div class="page" id="page-community">
+  <div class="section-title">👥 Community</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-community" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Names</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="section-title" style="font-size:18px;">🎓 Village Achievers – Hall of Fame</div>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card" style="text-align:center;border-top:4px solid var(--gold);"><div style="font-size:40px;margin-bottom:6px;">🏅</div><h4 class="editable-text" style="font-weight:700;">[Student Name]</h4><p style="font-size:11px;color:var(--saffron);font-weight:600;" class="editable-text">SSC 2025 – 95.4% · Village Topper</p><p style="font-size:11px;color:var(--text3);margin-top:4px;" class="editable-text">ZP School Peth</p></div>
+    <div class="card" style="text-align:center;border-top:4px solid var(--saffron);"><div style="font-size:40px;margin-bottom:6px;">⚽</div><h4 class="editable-text" style="font-weight:700;">[Player Name]</h4><p style="font-size:11px;color:var(--saffron);font-weight:600;" class="editable-text">District Kabaddi Champion 2025</p><p style="font-size:11px;color:var(--text3);margin-top:4px;" class="editable-text">Represented Latur at State Level</p></div>
+    <div class="card" style="text-align:center;border-top:4px solid var(--green);"><div style="font-size:40px;margin-bottom:6px;">🪖</div><h4 class="editable-text" style="font-weight:700;">[Name]</h4><p style="font-size:11px;color:var(--green);font-weight:600;" class="editable-text">Indian Army · Joined 2024</p><p style="font-size:11px;color:var(--text3);margin-top:4px;">Pride of Peth</p></div>
+  </div>
+  <div class="section-title" style="font-size:18px;">🏆 Village Awards</div>
+  <div class="divider"></div>
+  <div class="grid-4">
+    <div class="stat-card green"><div style="font-size:24px;margin-bottom:4px;">🚽</div><div class="stat-num" style="color:var(--green);font-size:18px;">ODF+</div><div class="stat-label">Open Defecation Free</div></div>
+    <div class="stat-card gold"><div style="font-size:24px;margin-bottom:4px;">🧹</div><div class="stat-num" style="color:var(--gold);font-size:18px;">3★</div><div class="stat-label">Swachh Bharat</div></div>
+    <div class="stat-card"><div style="font-size:24px;margin-bottom:4px;">💧</div><div class="stat-num" style="font-size:18px;">65%</div><div class="stat-label">JJM Progress</div></div>
+    <div class="stat-card green"><div style="font-size:24px;margin-bottom:4px;">☀️</div><div class="stat-num" style="color:var(--green);font-size:18px;">42</div><div class="stat-label">Solar Lights</div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: WOMEN ===== -->
+<div class="page" id="page-women">
+  <div class="section-title">👩 Mahila Shakti</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-women" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Data</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-2" style="margin-bottom:18px;">
+    <div class="card" style="border-top:4px solid #E91E8C;"><h4 style="font-weight:700;margin-bottom:10px;color:#E91E8C;">👩‍🌾 Bachat Gat Directory</h4>
+      <table class="info-table">
+        <tr><td>Jai Bhavani SHG</td><td class="editable-text">12 Members</td></tr>
+        <tr><td>Savitribai Phule SHG</td><td class="editable-text">15 Members</td></tr>
+        <tr><td>Kranti Mahila Gat</td><td class="editable-text">10 Members</td></tr>
+        <tr><td>Total Active SHGs</td><td style="color:#E91E8C;font-weight:700;" class="editable-text">5 Groups</td></tr>
+      </table>
+    </div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">👶 Anganwadi Updates</h4>
+      <table class="info-table">
+        <tr><td>Location</td><td class="editable-text">Near Temple, Peth</td></tr>
+        <tr><td>Sevika Contact</td><td class="editable-text"><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr>
+        <tr><td>Children Enrolled</td><td class="editable-text">28 children</td></tr>
+        <tr><td>Today's Menu</td><td class="editable-text">Khichdi + Dal + Banana</td></tr>
+        <tr><td>Next Immunization</td><td class="editable-text">May 12, 2026</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: HEALTH ===== -->
+<div class="page" id="page-health2">
+  <div class="section-title">🏥 Health Services</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-health" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">💉</div><h4 style="font-weight:700;margin-bottom:8px;">Vaccination Schedule</h4>
+      <table class="info-table">
+        <tr><td>BCG/OPV</td><td>At birth</td></tr>
+        <tr><td>DPT/Hep-B</td><td>6, 10, 14 weeks</td></tr>
+        <tr><td>Measles/Rubella</td><td>9 months</td></tr>
+        <tr><td>Next Imm. Day</td><td style="color:var(--saffron);font-weight:700;" class="editable-text">May 12, 2026</td></tr>
+      </table>
+    </div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🩺</div><h4 style="font-weight:700;margin-bottom:8px;">Doctor Schedule</h4>
+      <table class="info-table">
+        <tr><td>General OPD</td><td class="editable-text">Mon–Sat · 9 AM–2 PM</td></tr>
+        <tr><td>Sub-Centre Peth</td><td class="editable-text">Tue & Fri</td></tr>
+        <tr><td>ANM Visit</td><td class="editable-text">Every Wednesday</td></tr>
+        <tr><td>PHC Phone</td><td><a href="tel:02382XXXXXX" style="color:var(--saffron);" class="editable-text">02382-XXXXXX</a></td></tr>
+      </table>
+    </div>
+    <div class="card"><div style="font-size:32px;margin-bottom:8px;">🩸</div><h4 style="font-weight:700;margin-bottom:8px;">Blood Donor List</h4>
+      <div style="display:flex;flex-direction:column;gap:6px;" id="blood-donor-list">
+        <div style="padding:7px 10px;background:rgba(231,76,60,.08);border-radius:8px;display:flex;justify-content:space-between;font-size:12px;"><span class="editable-text">[Name] — <strong style="color:#E74C3C;">A+</strong></span><a href="tel:+91XXXXXXXXXX" style="color:#E74C3C;">📞</a></div>
+        <div style="padding:7px 10px;background:rgba(231,76,60,.08);border-radius:8px;display:flex;justify-content:space-between;font-size:12px;"><span class="editable-text">[Name] — <strong style="color:#E74C3C;">B+</strong></span><a href="tel:+91XXXXXXXXXX" style="color:#E74C3C;">📞</a></div>
+        <div style="padding:7px 10px;background:rgba(231,76,60,.08);border-radius:8px;display:flex;justify-content:space-between;font-size:12px;"><span class="editable-text">[Name] — <strong style="color:#E74C3C;">O+</strong></span><a href="tel:+91XXXXXXXXXX" style="color:#E74C3C;">📞</a></div>
+      </div>
+      <p style="font-size:10px;color:var(--text3);margin-top:6px;">Add your name – contact Sarpanch</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ENVIRONMENT ===== -->
+<div class="page" id="page-environment">
+  <div class="section-title">🌱 Environment & Green Peth</div>
+  <div class="divider"></div>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card green"><div style="font-size:24px;margin-bottom:4px;">🌳</div><div class="stat-num editable-text" style="color:var(--green);">500</div><div class="stat-label">Trees Planted 2025</div></div>
+    <div class="stat-card"><div style="font-size:24px;margin-bottom:4px;">☀️</div><div class="stat-num editable-text">42</div><div class="stat-label">Solar Street Lights</div></div>
+    <div class="stat-card gold"><div style="font-size:24px;margin-bottom:4px;">♻️</div><div class="stat-num" style="color:var(--gold);">ODF+</div><div class="stat-label">Sanitation Status</div></div>
+    <div class="stat-card green"><div style="font-size:24px;margin-bottom:4px;">💧</div><div class="stat-num editable-text" style="color:var(--green);">3</div><div class="stat-label">Farm Ponds Built</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">♻️ Waste Schedule</h4>
+      <table class="info-table">
+        <tr><td>Dry Waste</td><td class="editable-text">Monday & Thursday</td></tr>
+        <tr><td>Wet Waste</td><td class="editable-text">Daily 7–9 AM</td></tr>
+        <tr><td>Road Sweeping</td><td>Daily Morning</td></tr>
+        <tr><td>Drain Cleaning</td><td>Every Saturday</td></tr>
+        <tr><td>Complaint</td><td><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);">GP Office</a></td></tr>
+      </table>
+    </div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🐦 Local Wildlife</h4><div class="chip-wrap"><div class="chip">🦚 Peacock</div><div class="chip">🦅 Eagle</div><div class="chip">🐦 Sparrow</div><div class="chip">🦜 Parakeet</div><div class="chip">🌳 Banyan Tree</div><div class="chip">🌴 Neem Grove</div><div class="chip">🌸 Babhul</div></div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ECONOMY ===== -->
+<div class="page" id="page-economy">
+  <div class="section-title">💰 Village Economy</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-economy" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-3">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🛒 Weekly Bazaar</h4><table class="info-table"><tr><td>Latur Bazaar</td><td class="editable-text">Tue & Thu</td></tr><tr><td>APMC Market</td><td>Daily 8 AM–5 PM</td></tr><tr><td>Distance</td><td>9 km from Peth</td></tr><tr><td>Auto Fare</td><td>₹30–50 one way</td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🚜 Equipment Rental</h4><table class="info-table"><tr><td>Tractor</td><td class="editable-text">₹800–1000/hr</td></tr><tr><td>Harvester</td><td class="editable-text">₹1200–1500/acre</td></tr><tr><td>Sprayer</td><td>₹300/day</td></tr><tr><td>Contact</td><td><a href="tel:+91XXXXXXXXXX" style="color:var(--saffron);" class="editable-text">+91 XXXX-XXXXXX</a></td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🏦 Banks & ATMs</h4><table class="info-table"><tr><td>Dist. Co-op Bank</td><td>Latur · 9 km</td></tr><tr><td>State Bank of India</td><td>Latur · 9 km</td></tr><tr><td>Bank of Maharashtra</td><td>Latur · 9 km</td></tr><tr><td>BC Agent Peth</td><td class="editable-text">+91 XXXX-XXXXXX</td></tr></table></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: SERVICES ===== -->
+<div class="page" id="page-services">
+  <div class="section-title">🔧 Services Directory</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-services" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Contacts</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-2">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">💈 Shops & Daily</h4><table class="info-table"><tr><td>Kirana Store</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Medical/Pharmacy</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Flour Mill</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Barber</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🔌 Technicians</h4><table class="info-table"><tr><td>Electrician</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Plumber</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Mobile Repair</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Pump Repair</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🛵 Transport</h4><table class="info-table"><tr><td>Auto to Latur</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Taxi/Cab</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>MSRTC Bus</td><td>Ausa Road, Peth</td></tr><tr><td>Bus Frequency</td><td>Every 30–45 min</td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🏗️ Construction</h4><table class="info-table"><tr><td>Contractor</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>JCB/Excavator</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Sand/Gravel</td><td><a href="tel:+91XXXXXXXXXX" class="editable-text" style="color:var(--saffron);">+91 XXXX-XXXXXX</a></td></tr><tr><td>Hardware</td><td>Latur city · 9 km</td></tr></table></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: EVENTS ===== -->
+<div class="page" id="page-events">
+  <div class="section-title">🎉 Events Calendar 2026</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-events" class="admin-toolbar"><span class="atool-label">⚙️ Edit Events:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="event-card" style="border-left-color:var(--saffron);"><div class="event-date" style="background:var(--saffron);"><div class="ed-num">25</div><div class="ed-mon">APR</div></div><div><h4 style="font-weight:700;margin-bottom:3px;" class="editable-text">Gram Sabha Meeting – Q1 2026</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">10:00 AM · GP Office · Budget & JJM agenda</p></div></div>
+    <div class="event-card" style="border-left-color:var(--green);"><div class="event-date" style="background:var(--green);"><div class="ed-num">30</div><div class="ed-mon">APR</div></div><div><h4 style="font-weight:700;margin-bottom:3px;" class="editable-text">Soil Health Card Camp</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">9:00 AM · ZP School Ground · Free soil testing</p></div></div>
+    <div class="event-card" style="border-left-color:var(--gold);"><div class="event-date" style="background:var(--gold);"><div class="ed-num">10</div><div class="ed-mon">MAY</div></div><div><h4 style="font-weight:700;margin-bottom:3px;" class="editable-text">Cattle Vaccination Camp (FMD)</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">9:00 AM · GP Ground · Free vaccination</p></div></div>
+    <div class="event-card" style="border-left-color:#8E44AD;"><div class="event-date" style="background:#8E44AD;"><div class="ed-num">15</div><div class="ed-mon">JUN</div></div><div><h4 style="font-weight:700;margin-bottom:3px;" class="editable-text">Kharif Season – Sowing Advisory</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">KVK expert meet for soybean, tur sowing guidance</p></div></div>
+    <div class="event-card" style="border-left-color:var(--green);"><div class="event-date" style="background:var(--green);"><div class="ed-num">15</div><div class="ed-mon">AUG</div></div><div><h4 style="font-weight:700;margin-bottom:3px;" class="editable-text">Independence Day Celebration</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">8:00 AM · GP Ground · Flag hoisting + cultural programs</p></div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: WELFARE ===== -->
+<div class="page" id="page-welfare">
+  <div class="section-title">🤝 Social Welfare Schemes</div>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <div class="scheme-card"><span class="scheme-tag">🧓 Senior</span><h4>IGNOAPS Pension</h4><p>₹200–500/month for BPL citizens 60+. Apply at GP. Aadhaar + bank required.</p></div>
+    <div class="scheme-card orange"><span class="scheme-tag">♿ Divyang</span><h4>Disability Schemes</h4><p>Free disability certificate at Civil Hospital. Udid.gov.in for digital card. Bus pass, scholarship, pension.</p></div>
+    <div class="scheme-card gold"><span class="scheme-tag">🏠 Housing</span><h4>PMAY-G</h4><p>₹1.20 lakh for pucca house for BPL families. Apply through GP. SECC-2011 based.</p></div>
+    <div class="scheme-card"><span class="scheme-tag">🍚 Food</span><h4>PDS – Ration Shop</h4><p>5 kg grain/person/month free under PMGKAY. Aadhaar biometric required at FPS.</p></div>
+    <div class="scheme-card orange"><span class="scheme-tag">⚒️ Employment</span><h4>MGNREGA</h4><p>₹309/day for 100 days. Job card from GP. Payment to bank directly.</p></div>
+    <div class="scheme-card gold"><span class="scheme-tag">👨‍👩‍👧 Family</span><h4>Antyodaya Anna Yojana</h4><p>35 kg grain/month at ₹2–3/kg for poorest families. Yellow ration card needed.</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CULTURE ===== -->
+<div class="page" id="page-culture">
+  <div class="section-title">🏛️ History, Culture & Heritage</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-culture" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Culture Data</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-2" style="margin-bottom:18px;">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🛕 Religious Places</h4><table class="info-table"><tr><td>Main Temple</td><td class="editable-text">Shri Hanuman Mandir</td></tr><tr><td>Devi Temple</td><td class="editable-text">Shri Bhavani Mata</td></tr><tr><td>Masjid</td><td class="editable-text">Jama Masjid · Village</td></tr><tr><td>Ambedkar Smarak</td><td>Near GP Office</td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🍽️ Traditional Food</h4><div class="chip-wrap"><div class="chip">🥙 Jowar Bhakri</div><div class="chip">🥘 Pithla</div><div class="chip">🥜 Shengdana Chutney</div><div class="chip">🍲 Bharli Vangi</div><div class="chip">🌿 Ambadi Bhaji</div><div class="chip">🍱 Zunka Bhakar</div></div></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🎭 Arts & Performers</h4><table class="info-table"><tr><td>Folk Art</td><td>Lavani, Tamasha, Kirtan</td></tr><tr><td>Instruments</td><td>Dholki, Tuntune</td></tr><tr><td>Local Poets</td><td>Shahir tradition active</td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🌳 Heritage</h4><table class="info-table"><tr><td>Old Banyan Tree</td><td class="editable-text">Village entrance · 100+ yrs</td></tr><tr><td>Peepal Tree</td><td>Near main temple</td></tr><tr><td>Historic Well</td><td class="editable-text">Near GP office</td></tr><tr><td>Old GP Building</td><td>Built 1962</td></tr></table></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: YOUTH ===== -->
+<div class="page" id="page-youth">
+  <div class="section-title">🧒 Youth & Education</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-youth" class="admin-toolbar"><span class="atool-label">⚙️ Edit:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Youth Data</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="section-title" style="font-size:18px;">📝 Exam Results Board 2025</div>
+  <div class="divider"></div>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="card" style="text-align:center;border-top:4px solid var(--gold);"><div style="font-size:32px;margin-bottom:6px;">🏆</div><h4 class="editable-text" style="font-weight:700;">[Student Name]</h4><div style="font-size:20px;font-weight:800;color:var(--gold);margin:4px 0;" class="editable-text">95.4%</div><p style="font-size:11px;color:var(--text3);">SSC 2025 · Village Topper</p></div>
+    <div class="card" style="text-align:center;border-top:4px solid var(--saffron);"><div style="font-size:32px;margin-bottom:6px;">🎓</div><h4 class="editable-text" style="font-weight:700;">[Student Name]</h4><div style="font-size:20px;font-weight:800;color:var(--saffron);margin:4px 0;" class="editable-text">88.6%</div><p style="font-size:11px;color:var(--text3);">HSC Science 2025</p></div>
+    <div class="card" style="text-align:center;border-top:4px solid var(--green);"><div style="font-size:32px;margin-bottom:6px;">🎯</div><h4 class="editable-text" style="font-weight:700;">[Student Name]</h4><div style="font-size:20px;font-weight:800;color:var(--green);margin:4px 0;">NEET</div><p style="font-size:11px;color:var(--text3);">Qualified NEET 2025</p></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🎒 Scholarships</h4><div style="display:flex;flex-direction:column;gap:6px;"><div style="padding:9px;background:var(--bg2);border-radius:8px;"><div style="font-size:12px;font-weight:700;">MahaDBT Scholarship</div><div style="font-size:11px;color:var(--text3);">SC/ST/OBC/NT · mahadbt.maharashtra.gov.in</div></div><div style="padding:9px;background:var(--bg2);border-radius:8px;"><div style="font-size:12px;font-weight:700;">NSP – National Portal</div><div style="font-size:11px;color:var(--text3);">All categories · scholarships.gov.in</div></div><div style="padding:9px;background:var(--bg2);border-radius:8px;"><div style="font-size:12px;font-weight:700;">Swami Vivekananda Scholarship</div><div style="font-size:11px;color:var(--text3);">Merit-based · Maharashtra Govt.</div></div></div></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:10px;">🧑‍💻 Youth Club</h4><table class="info-table"><tr><td>President</td><td class="editable-text">[Name] · +91 XXXX-XXXXXX</td></tr><tr><td>Secretary</td><td class="editable-text">[Name] · +91 XXXX-XXXXXX</td></tr><tr><td>Meetings</td><td class="editable-text">Every Sunday 5 PM</td></tr><tr><td>Activities</td><td>Sports, Blood Donation, Cleanliness</td></tr></table></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: TRANSPARENCY ===== -->
+<div class="page" id="page-transparency">
+  <div class="section-title">📊 Budget & Transparency</div>
+  <div class="divider"></div>
+  <div id="admin-toolbar-transparency" class="admin-toolbar"><span class="atool-label">⚙️ Edit Budget:</span><button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Numbers</button><button class="atool-btn" onclick="saveChanges()">💾 Save</button></div>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-num editable-text">₹18.5L</div><div class="stat-label">Total GP Budget</div></div>
+    <div class="stat-card green"><div class="stat-num editable-text">₹12.2L</div><div class="stat-label">Spent So Far</div></div>
+    <div class="stat-card gold"><div class="stat-num editable-text">₹6.3L</div><div class="stat-label">Balance</div></div>
+    <div class="stat-card"><div class="stat-num editable-text">66%</div><div class="stat-label">Budget Utilized</div></div>
+  </div>
+  <div class="card" style="margin-bottom:18px;">
+    <h4 style="font-weight:700;margin-bottom:12px;">📊 Budget Breakdown 2025-26</h4>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>🛣️ Roads & Infrastructure</span><span class="editable-text" style="font-weight:700;">₹7.2L (39%)</span></div><div style="background:var(--bg2);border-radius:6px;height:9px;overflow:hidden;"><div style="width:39%;height:100%;background:var(--saffron);border-radius:6px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>💧 Water Supply (JJM)</span><span class="editable-text" style="font-weight:700;">₹4.5L (24%)</span></div><div style="background:var(--bg2);border-radius:6px;height:9px;overflow:hidden;"><div style="width:24%;height:100%;background:#2980B9;border-radius:6px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>🌳 Sanitation & Green</span><span class="editable-text" style="font-weight:700;">₹2.8L (15%)</span></div><div style="background:var(--bg2);border-radius:6px;height:9px;overflow:hidden;"><div style="width:15%;height:100%;background:var(--green);border-radius:6px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>💡 Street Lights</span><span class="editable-text" style="font-weight:700;">₹2.0L (11%)</span></div><div style="background:var(--bg2);border-radius:6px;height:9px;overflow:hidden;"><div style="width:11%;height:100%;background:var(--gold);border-radius:6px;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>🏫 Education & Health</span><span class="editable-text" style="font-weight:700;">₹2.0L (11%)</span></div><div style="background:var(--bg2);border-radius:6px;height:9px;overflow:hidden;"><div style="width:11%;height:100%;background:#8E44AD;border-radius:6px;"></div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h4 style="font-weight:700;margin-bottom:10px;">🗓️ Gram Sabha Minutes</h4>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="border-left:4px solid var(--saffron);padding:10px;background:var(--bg2);border-radius:0 10px 10px 0;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;margin-bottom:4px;"><strong style="font-size:13px;" class="editable-text">Gram Sabha – January 26, 2026</strong><span style="font-size:11px;color:var(--text3);">Attendance: 142</span></div><p style="font-size:12px;color:var(--text3);" class="editable-text">① JJM pipeline tender awarded ② Solar Phase 2 sanctioned ③ 3 PMAY beneficiaries approved ④ MGNREGA 5000 person-days approved</p></div>
+      <div style="border-left:4px solid var(--green);padding:10px;background:var(--bg2);border-radius:0 10px 10px 0;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;margin-bottom:4px;"><strong style="font-size:13px;" class="editable-text">Gram Sabha – October 2, 2025</strong><span style="font-size:11px;color:var(--text3);">Attendance: 98</span></div><p style="font-size:12px;color:var(--text3);" class="editable-text">① Road repair Ward 3 approved ② Budget 2025-26 presented ③ 500-tree plantation approved ④ Women SHG bank linkage discussed</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: SOCIAL CORNER ===== -->
+<div class="page" id="page-social">
+  <div class="section-title">📸 Social Corner</div>
+  <p class="section-subtitle">Village development updates · Works in Progress · Completed Projects</p>
+  <div class="divider"></div>
+  <div id="gp-toolbar-social" class="gp-toolbar">
+    <span style="color:#fff;font-size:11px;font-weight:700;">🏛️ GP / Admin Tools:</span>
+    <button class="atool-btn" onclick="openPostModal('social')">➕ Create Post</button>
+    <button class="atool-btn" onclick="toggleEditMode()">✏️ Edit Posts</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+    <div class="chip" style="background:var(--saffron);color:#fff;border-color:var(--saffron);">All</div>
+    <div class="chip">✅ Completed</div>
+    <div class="chip">🔧 In Progress</div>
+    <div class="chip">📢 News</div>
+  </div>
+  <div class="grid-3" id="social-posts-container">
+    <div class="social-post">
+      <div class="social-post-img" style="background:linear-gradient(135deg,#138808,#1DA412);">🛣️
+        <button class="atool-btn danger" style="position:absolute;top:6px;right:6px;display:none;" onclick="deletePost(this)">🗑️</button>
+      </div>
+      <div class="social-post-body"><div class="social-post-tag">✅ COMPLETED</div><h4 style="font-size:13px;font-weight:700;margin:5px 0;" class="editable-text">Village Roads – Cement Concretization</h4><p style="font-size:11px;color:var(--text3);" class="editable-text">2.3 km of internal roads concreted under PMGSY Phase III. Completed March 2025.</p><div class="social-meta"><span>📅 Mar 2025</span><span>❤️ 142</span></div></div>
+    </div>
+    <div class="social-post">
+      <div class="social-post-img" style="background:linear-gradient(135deg,#E8612C,#F4874B);">💡
+        <button class="atool-btn danger" style="position:absolute;top:6px;right:6px;display:none;" onclick="deletePost(this)">🗑️</button>
+      </div>
+      <div class="social-post-body"><div class="social-post-tag">✅ COMPLETED</div><h4 style="font-size:13px;font-weight:700;margin:5px 0;" class="editable-text">Solar Street Lights – 42 Installed</h4><p style="font-size:11px;color:var(--text3);" class="editable-text">42 solar LED street lights across all village wards. Zero electricity cost to GP. Jan 2026.</p><div class="social-meta"><span>📅 Jan 2026</span><span>❤️ 210</span></div></div>
+    </div>
+    <div class="social-post">
+      <div class="social-post-img" style="background:linear-gradient(135deg,#1A2744,#2D5A8E);">💧
+        <button class="atool-btn danger" style="position:absolute;top:6px;right:6px;display:none;" onclick="deletePost(this)">🗑️</button>
+      </div>
+      <div class="social-post-body"><div class="social-post-tag">🔧 IN PROGRESS</div><h4 style="font-size:13px;font-weight:700;margin:5px 0;" class="editable-text">Jal Jeevan Mission – Water Connections</h4><p style="font-size:11px;color:var(--text3);" class="editable-text">320 households to receive tap water under JJM. Completion: 65%. Expected June 2026.</p><div class="social-meta"><span>📅 Apr 2026</span><span>❤️ 187</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: WEATHER ===== -->
+<div class="page" id="page-weather">
+  <div class="section-title">🌤️ Live Weather – Peth, Latur</div>
+  <p class="section-subtitle" id="weather-updated">Fetching live data…</p>
+  <div class="divider"></div>
+  <div class="weather-main">
+    <div style="font-size:56px;" id="w-icon">⏳</div>
+    <div class="weather-temp" id="w-temp">--°C</div>
+    <div style="font-size:16px;opacity:.85;margin-top:4px;" id="w-desc">Loading…</div>
+    <div style="font-size:11px;opacity:.6;margin-top:6px;">Peth, Latur · 17.99°N 76.59°E · ~550m</div>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:13px;flex-wrap:wrap;">
+      <div>💧 <span id="w-humid">--</span>%</div>
+      <div>💨 <span id="w-wind">--</span> km/h</div>
+      <div>🌡️ Feels <span id="w-feels">--</span>°C</div>
+      <div>🌧️ Rain <span id="w-rain">--</span>mm</div>
+    </div>
+  </div>
+  <div class="section-title" style="font-size:18px;">📅 7-Day Forecast</div>
+  <div class="divider"></div>
+  <div id="forecast-container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:24px;">
+    <div class="forecast-day"><div style="font-size:11px;font-weight:600;color:var(--text3);">Loading…</div><div style="font-size:24px;margin:6px 0;">⏳</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><table class="info-table"><tr><td>🌡️ Summer</td><td>32–43°C</td></tr><tr><td>🌧️ Monsoon</td><td>650–700 mm avg.</td></tr><tr><td>❄️ Winter</td><td>8–24°C</td></tr><tr><td>☔ Rain Days</td><td>~50–60/year</td></tr><tr><td>⚠️ Drought</td><td>Yes – Marathwada</td></tr></table></div>
+    <div class="card"><h4 style="font-weight:700;margin-bottom:8px;">🌾 Farming & Weather</h4><p style="font-size:12px;color:var(--text3);line-height:1.8;">Kharif crops: Soybean, Tur, Jowar. Rabi: Wheat, Gram. Monsoon from mid-June. Enroll in PMFBY for drought protection. Farm pond recharge critical for summer.</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PORTALS ===== -->
+<div class="page" id="page-portals">
+  <div class="section-title">🔗 Government Portals</div>
+  <div class="divider"></div>
+  <div class="grid-2">
+    <a class="portal-card" href="https://aaplesarkar.mahaonline.gov.in" target="_blank"><div class="portal-icon">📋</div><div><div class="portal-name">Aaple Sarkar</div><div class="portal-desc">Certificates, applications online</div></div></a>
+    <a class="portal-card" href="https://egramswaraj.gov.in" target="_blank"><div class="portal-icon">🏘️</div><div><div class="portal-name">e-Gram Swaraj</div><div class="portal-desc">GP planning & expenditure tracking</div></div></a>
+    <a class="portal-card" href="https://censusindia.gov.in" target="_blank"><div class="portal-icon">📊</div><div><div class="portal-name">Census India</div><div class="portal-desc">Official population statistics</div></div></a>
+    <a class="portal-card" href="https://pmkisan.gov.in" target="_blank"><div class="portal-icon">🌾</div><div><div class="portal-name">PM-KISAN</div><div class="portal-desc">Farmer registration & installments</div></div></a>
+    <a class="portal-card" href="https://pmfby.gov.in" target="_blank"><div class="portal-icon">🛡️</div><div><div class="portal-name">PMFBY Crop Insurance</div><div class="portal-desc">Claim status, registration</div></div></a>
+    <a class="portal-card" href="https://mahadbt.maharashtra.gov.in" target="_blank"><div class="portal-icon">💸</div><div><div class="portal-name">MahaDBT Scholarships</div><div class="portal-desc">Student scholarship applications</div></div></a>
+    <a class="portal-card" href="https://mahabhumi.gov.in" target="_blank"><div class="portal-icon">📄</div><div><div class="portal-name">Mahabhumi – 7/12</div><div class="portal-desc">Land records online</div></div></a>
+    <a class="portal-card" href="https://nrega.nic.in" target="_blank"><div class="portal-icon">⛏️</div><div><div class="portal-name">MGNREGA</div><div class="portal-desc">Job card & payment details</div></div></a>
+    <a class="portal-card" href="https://uidai.gov.in" target="_blank"><div class="portal-icon">🪪</div><div><div class="portal-name">UIDAI – Aadhaar</div><div class="portal-desc">Update address, e-Aadhaar</div></div></a>
+    <a class="portal-card" href="https://rcms.mahafood.gov.in" target="_blank"><div class="portal-icon">🍚</div><div><div class="portal-name">Ration Card (RCMS)</div><div class="portal-desc">New card, name addition, status</div></div></a>
+  </div>
+</div>
+
+<!-- ===== PAGE: NEARBY ===== -->
+<div class="page" id="page-nearby">
+  <div class="section-title">🏘️ Nearby Villages</div>
+  <div class="divider"></div>
+  <div class="chip-wrap" style="margin-bottom:24px;">
+    <div class="chip">📍 Chandeshwar (2 km)</div><div class="chip">📍 Budhoda (3 km)</div><div class="chip">📍 Gangapur (3 km)</div><div class="chip">📍 Khopegaon (4 km)</div><div class="chip">📍 Kavha (4 km)</div><div class="chip">📍 Hasala (1.4 km)</div><div class="chip">📍 Wasangaon (3.5 km)</div><div class="chip">📍 Khandapur (5 km)</div><div class="chip">📍 Niwali (6 km)</div><div class="chip">📍 Salgara Kh. (7 km)</div><div class="chip">📍 Dindegaon (8 km)</div><div class="chip">📍 Sirsi (8 km)</div><div class="chip">📍 Kasargaon (6 km)</div><div class="chip">📍 Samangaon (9 km)</div><div class="chip">📍 Gorta (10 km)</div>
+  </div>
+  <div class="grid-3">
+    <div class="card" style="text-align:center;"><div style="font-size:32px;">🏙️</div><h4 style="font-weight:700;margin:6px 0 3px;">Latur City</h4><p style="font-size:12px;color:var(--text3);">9 km · District HQ</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:32px;">🏘️</div><h4 style="font-weight:700;margin:6px 0 3px;">Nilanga</h4><p style="font-size:12px;color:var(--text3);">35 km · Taluka town</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:32px;">🕌</div><h4 style="font-weight:700;margin:6px 0 3px;">Ausa</h4><p style="font-size:12px;color:var(--text3);">22 km · Historic Fort</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:32px;">🏛️</div><h4 style="font-weight:700;margin:6px 0 3px;">Osmanabad</h4><p style="font-size:12px;color:var(--text3);">75 km · District HQ</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:32px;">🏭</div><h4 style="font-weight:700;margin:6px 0 3px;">Solapur</h4><p style="font-size:12px;color:var(--text3);">115 km · Major city</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:32px;">🌆</div><h4 style="font-weight:700;margin:6px 0 3px;">Hyderabad</h4><p style="font-size:12px;color:var(--text3);">195 km · Metro</p></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CITIZEN SERVICES ===== -->
+<div class="page" id="page-citizen">
+  <div class="section-title">🔐 Citizen Services</div>
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:18px;">📝 Submit a Complaint</div>
+  <div class="divider"></div>
+  <div class="card" style="max-width:560px;margin-bottom:24px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div><label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Your Name</label><input id="complaintName" type="text" placeholder="Full name" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-size:13px;outline:none;font-family:var(--font-family);"></div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Mobile Number</label><input id="complaintMobile" type="tel" placeholder="+91 XXXXX XXXXX" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-size:13px;outline:none;font-family:var(--font-family);"></div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Complaint Type</label>
+        <select id="complaintType" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-size:13px;outline:none;font-family:var(--font-family);">
+          <option>💧 Water Supply Problem</option><option>🛣️ Road Damage</option><option>💡 Street Light Not Working</option><option>♻️ Garbage Not Collected</option><option>📋 Scheme Benefit Not Received</option><option>💡 Suggestion/Idea</option><option>Other</option>
+        </select>
+      </div>
+      <div><label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Description</label><textarea id="complaintDesc" rows="3" placeholder="Describe your complaint..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-size:13px;outline:none;resize:vertical;font-family:var(--font-family);"></textarea></div>
+      <button onclick="submitComplaint()" style="background:var(--saffron);color:#fff;border:none;padding:11px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-family);">📤 Submit Complaint</button>
+      <div id="complaintMsg" style="display:none;padding:10px;background:rgba(19,136,8,.1);border-radius:10px;color:var(--green);font-size:12px;font-weight:600;">✅ Complaint submitted! You will be contacted within 7 working days.</div>
+    </div>
+  </div>
+  <div class="grid-4">
+    <div class="card" style="text-align:center;"><div style="font-size:28px;">🌅</div><div style="font-weight:700;font-size:16px;" id="sunrise-time">6:10 AM</div><div style="font-size:11px;color:var(--text3);">Sunrise</div></div>
+    <div class="card" style="text-align:center;"><div style="font-size:28px;">🌇</div><div style="font-weight:700;font-size:16px;" id="sunset-time">6:42 PM</div><div style="font-size:11px;color:var(--text3);">Sunset</div></div>
+    <a class="card" href="https://voters.eci.gov.in" target="_blank" style="text-align:center;text-decoration:none;"><div style="font-size:28px;">🗳️</div><div style="font-weight:600;font-size:13px;margin-top:4px;">Voter ID Check</div><div style="font-size:11px;color:var(--text3);">voters.eci.gov.in</div></a>
+    <a class="card" href="https://digilocker.gov.in" target="_blank" style="text-align:center;text-decoration:none;"><div style="font-size:28px;">📱</div><div style="font-weight:600;font-size:13px;margin-top:4px;">DigiLocker</div><div style="font-size:11px;color:var(--text3);">Store docs digitally</div></a>
+  </div>
+</div>
+
+<!-- ===== PAGE: ADMIN PANEL ===== -->
+<div class="page" id="page-admin">
+  <div class="section-title">⚙️ Admin Panel</div>
+  <p class="section-subtitle">Full control panel — Samarth Shinde (Admin)</p>
+  <div class="divider"></div>
+
+  <!-- User Management -->
+  <div class="admin-section">
+    <h3>👥 User Management</h3>
+    <div id="user-list">
+      <div class="user-row"><span class="role-badge role-admin">👑 Admin</span><strong>admin</strong><span style="color:var(--text3);font-size:12px;">Samarth Shinde</span><span style="color:var(--text3);font-size:12px;margin-left:auto;">Full Access</span></div>
+      <div class="user-row"><span class="role-badge role-gp">🏛️ GP</span><strong>gp01</strong><span style="color:var(--text3);font-size:12px;">GP Member 1</span><span style="color:var(--text3);font-size:12px;margin-left:auto;">Social + Notice</span><button class="admin-btn red" style="padding:4px 10px;font-size:11px;" onclick="deleteUser(this)">🗑️ Remove</button></div>
+      <div class="user-row"><span class="role-badge role-gp">🏛️ GP</span><strong>gp02</strong><span style="color:var(--text3);font-size:12px;">GP Member 2</span><span style="color:var(--text3);font-size:12px;margin-left:auto;">Social + Notice</span><button class="admin-btn red" style="padding:4px 10px;font-size:11px;" onclick="deleteUser(this)">🗑️ Remove</button></div>
+      <div class="user-row"><span class="role-badge role-villager">👤 Villager</span><strong>village01</strong><span style="color:var(--text3);font-size:12px;">Villager 1</span><span style="color:var(--text3);font-size:12px;margin-left:auto;">View + Complaint</span><button class="admin-btn red" style="padding:4px 10px;font-size:11px;" onclick="deleteUser(this)">🗑️ Remove</button></div>
+    </div>
+    <div style="margin-top:16px;padding:14px;background:var(--bg2);border-radius:12px;">
+      <h4 style="font-weight:700;margin-bottom:12px;font-size:14px;">➕ Create New User ID</h4>
+      <div class="grid-2">
+        <input class="admin-input" id="newUserId" placeholder="New User ID (e.g. gp03)">
+        <input class="admin-input" id="newUserName" placeholder="Person's Name">
+        <input class="admin-input" id="newUserPass" type="password" placeholder="Password">
+        <select class="admin-select" id="newUserRole">
+          <option value="gp">🏛️ GP Member (Social + Notice)</option>
+          <option value="villager">👤 Villager (View + Complaint)</option>
+          <option value="admin">👑 Admin (Full Access)</option>
+        </select>
+      </div>
+      <button class="admin-btn green" onclick="createUser()">✅ Create User</button>
+      <div id="createUserMsg" style="display:none;margin-top:8px;padding:8px 12px;background:rgba(19,136,8,.1);color:var(--green);border-radius:8px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Site Appearance -->
+  <div class="admin-section">
+    <h3>🎨 Site Appearance</h3>
+    <div class="grid-2">
+      <div>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:10px;">Change website accent/theme color:</p>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="color" value="#E8612C" onchange="changeAccentColor(this.value)" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;">
+          <button class="admin-btn" onclick="changeAccentColor('#E8612C')">🟠 Default</button>
+          <button class="admin-btn" onclick="changeAccentColor('#138808')">🟢 Green</button>
+          <button class="admin-btn" onclick="changeAccentColor('#1A2744')">🔵 Navy</button>
+          <button class="admin-btn" onclick="changeAccentColor('#8E44AD')">🟣 Purple</button>
+          <button class="admin-btn" onclick="changeAccentColor('#E74C3C')">🔴 Red</button>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:10px;">Font size:</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="admin-btn" onclick="changeFontSize(-1)">A−</button>
+          <span id="fontSizeDisplay2" style="font-weight:700;">14px</span>
+          <button class="admin-btn" onclick="changeFontSize(1)">A+</button>
+          <button class="admin-btn" onclick="changeFontSize(0)">Reset</button>
+        </div>
+        <p style="font-size:12px;color:var(--text3);margin-top:12px;">Font family:</p>
+        <select class="admin-select" onchange="changeFontFamily(this.value)">
+          <option value="'DM Sans',sans-serif">DM Sans (Default)</option>
+          <option value="'Playfair Display',serif">Playfair Display</option>
+          <option value="Georgia,serif">Georgia</option>
+          <option value="'Courier New',monospace">Courier New</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Page Edit Mode -->
+  <div class="admin-section">
+    <h3>✏️ Edit Website Content</h3>
+    <p style="font-size:13px;color:var(--text3);margin-bottom:14px;">Enable global edit mode to click and edit any text on any page:</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="admin-btn" onclick="enableGlobalEdit()">✏️ Enable Global Edit Mode</button>
+      <button class="admin-btn" onclick="disableGlobalEdit()">🔒 Disable Edit Mode</button>
+      <button class="admin-btn green" onclick="saveChanges()">💾 Save All Changes</button>
+      <button class="admin-btn red" onclick="resetChanges()">↩️ Reset to Default</button>
+    </div>
+    <div style="margin-top:12px;padding:10px;background:rgba(232,97,44,.08);border-radius:10px;font-size:12px;color:var(--text3);">
+      💡 After enabling edit mode: Go to any page → Click any text → Type to edit → Come back here and Save.
+    </div>
+  </div>
+
+  <!-- Create Post -->
+  <div class="admin-section">
+    <h3>📝 Create Posts</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="admin-btn" onclick="openPostModal('social')">📸 New Social Post</button>
+      <button class="admin-btn" onclick="openPostModal('noticeboard')">📢 New Notice</button>
+    </div>
+  </div>
+
+
+  <!-- Complaint Inbox -->
+  <div class="admin-section">
+    <h3>📥 Submitted Complaints</h3>
+    <p style="font-size:13px;color:var(--text3);margin-bottom:12px;">All villager complaints submitted from the Citizen Services page appear here.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="admin-btn" onclick="renderComplaints()">🔄 Refresh</button>
+      <button class="admin-btn red" onclick="clearComplaints()">🗑️ Clear All</button>
+    </div>
+    <div id="complaintsList"><p style="font-size:12px;color:var(--text3);">No complaints yet.</p></div>
+  </div>
+
+  <!-- How to Create IDs -->
+  <div class="admin-section">
+    <h3>📋 How to Create IDs for Everyone</h3>
+    <div style="display:grid;gap:14px;">
+      <div style="padding:14px;background:rgba(232,97,44,.06);border-radius:12px;border-left:4px solid var(--saffron);">
+        <h4 style="font-weight:700;margin-bottom:8px;font-size:14px;">👑 For Admin (You – Samarth Shinde)</h4>
+        <table class="info-table"><tr><td>User ID</td><td><code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">admin</code></td></tr><tr><td>Password</td><td><code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">peth@admin2024</code></td></tr><tr><td>Access</td><td>Everything – edit all pages, create users, change colors</td></tr></table>
+        <p style="font-size:11px;color:var(--text3);margin-top:6px;">⚠️ Change your password above after first login for security.</p>
+      </div>
+      <div style="padding:14px;background:rgba(19,136,8,.06);border-radius:12px;border-left:4px solid var(--green);">
+        <h4 style="font-weight:700;margin-bottom:8px;font-size:14px;">🏛️ For GP Members (Sarpanch, Ward Members)</h4>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:8px;">Use the "Create New User" form above. Set role to "GP Member".</p>
+        <table class="info-table"><tr><td>Sarpanch</td><td>ID: <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">sarpanch01</code> | Create via form above</td></tr><tr><td>Ward Member 1</td><td>ID: <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">ward01</code> | Create via form above</td></tr><tr><td>Gram Sevak</td><td>ID: <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">gramevak01</code></td></tr></table>
+        <p style="font-size:11px;color:var(--text3);margin-top:6px;">GP Members can: Create/Edit/Delete posts in Social Corner and Notice Board.</p>
+      </div>
+      <div style="padding:14px;background:rgba(41,128,185,.06);border-radius:12px;border-left:4px solid #2980B9;">
+        <h4 style="font-weight:700;margin-bottom:8px;font-size:14px;">👤 For Villagers</h4>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:8px;">Use "Create New User" form. Set role to "Villager".</p>
+        <table class="info-table"><tr><td>Format</td><td>ID: <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">village01</code>, <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;">village02</code>…</td></tr><tr><td>Password</td><td>Give each a unique password like their mobile last 4 digits</td></tr></table>
+        <p style="font-size:11px;color:var(--text3);margin-top:6px;">Villagers can: View everything, submit complaints, view blood donor list.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: HOW TO EDIT ===== -->
+<div class="page" id="page-howto">
+  <div class="about-hero"><div style="font-size:48px;margin-bottom:8px;">✏️</div><h2>How to Change Data</h2><p>Quick guide to editing this website. Login as Admin for full edit access.</p></div>
+  <div class="grid-2">
+    <div class="admin-section"><h3 style="font-size:15px;">1️⃣ Login as Admin</h3><p style="font-size:13px;color:var(--text3);">ID: <code>admin</code> | Password: <code>peth@admin2024</code><br>Admin panel button appears in topbar after login.</p></div>
+    <div class="admin-section"><h3 style="font-size:15px;">2️⃣ Enable Edit Mode</h3><p style="font-size:13px;color:var(--text3);">Go to Admin panel → "Enable Global Edit Mode" → Click any text on any page → Edit directly.</p></div>
+    <div class="admin-section"><h3 style="font-size:15px;">3️⃣ Change Colors & Fonts</h3><p style="font-size:13px;color:var(--text3);">Admin Panel → Site Appearance → Pick color/font/size. Changes apply instantly across whole site.</p></div>
+    <div class="admin-section"><h3 style="font-size:15px;">4️⃣ Create Posts</h3><p style="font-size:13px;color:var(--text3);">Social Corner or Notice Board page → Click "Create Post" → Fill details → Publish. GP Members can also do this.</p></div>
+    <div class="admin-section"><h3 style="font-size:15px;">5️⃣ Add New Users</h3><p style="font-size:13px;color:var(--text3);">Admin Panel → User Management → Fill User ID, Name, Password, Role → Click Create.</p></div>
+    <div class="admin-section"><h3 style="font-size:15px;">6️⃣ Update Contacts/Numbers</h3><p style="font-size:13px;color:var(--text3);">Open file in VS Code → Ctrl+H → Search <code>XXXX-XXXXXX</code> → Replace with real numbers.</p></div>
+  </div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:20px;">🇮🇳</div>
+  <div><strong>ग्रामपंचायत पेठ | Gram Panchayat Peth</strong></div>
+  <div>Latur Taluka · Latur District · Maharashtra – 413531</div>
+  <div style="margin-top:6px;">Website V4 developed by <strong>Samarth Shinde</strong> 💻 | © 2026 Peth Village | All rights reserved</div>
+</footer>
+
+<script>
+// ===== USER DATABASE =====
+let USERS = {
+  'admin':    {pass:'peth@admin2024', role:'admin', name:'Samarth Shinde'},
+  'gp01':     {pass:'gp@peth01',      role:'gp',    name:'GP Member 1'},
+  'gp02':     {pass:'gp@peth02',      role:'gp',    name:'GP Member 2'},
+  'village01':{pass:'peth2024',       role:'villager',name:'Villager 1'},
+};
+let currentUser = null;
+let currentRole = null;
+let editModeOn = false;
+let currentFontSize = 14;
+let loginRole = 'admin';
+
+// ===== LOGIN =====
+function setLoginRole(r){
+  loginRole = r;
+  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  const hints = {admin:'admin / peth@admin2024', gp:'gp01 / gp@peth01', villager:'village01 / peth2024'};
+  document.getElementById('loginId').placeholder = hints[r].split(' / ')[0];
+}
+
+function doLogin(){
+  const id = document.getElementById('loginId').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginError');
+  if(USERS[id] && USERS[id].pass === pass){
+    currentUser = id;
+    currentRole = USERS[id].role;
+    document.getElementById('loginScreen').style.display = 'none';
+    applyRoleUI();
+    fetchWeather();
+    animateProgress();
+    updateMandiDate();
+  } else {
+    err.style.display = 'block';
+    setTimeout(()=>err.style.display='none', 3000);
+  }
+}
+
+function guestLogin(){
+  currentUser = 'guest';
+  currentRole = 'guest';
+  document.getElementById('loginScreen').style.display = 'none';
+  fetchWeather();
+  animateProgress();
+  updateMandiDate();
+}
+
+function doLogout(){
+  currentUser = null;
+  currentRole = null;
+  disableGlobalEdit();
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginId').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('userBadge').style.display = 'none';
+  hideAllToolbars();
+}
+
+function applyRoleUI(){
+  const badge = document.getElementById('userBadge');
+  if(currentRole === 'admin'){
+    badge.style.display = 'block';
+    badge.textContent = '👑 Admin';
+    badge.style.background = 'rgba(232,97,44,.3)';
+    document.querySelectorAll('.admin-only').forEach(el=>el.style.display='flex');
+    showAllAdminToolbars();
+    showGPToolbars();
+  } else if(currentRole === 'gp'){
+    badge.style.display = 'block';
+    badge.textContent = '🏛️ GP Member';
+    badge.style.background = 'rgba(19,136,8,.3)';
+    showGPToolbars();
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function showAllAdminToolbars(){
+  document.querySelectorAll('.admin-toolbar').forEach(t=>t.classList.add('visible'));
+}
+
+function showGPToolbars(){
+  document.querySelectorAll('.gp-toolbar').forEach(t=>t.classList.add('visible'));
+  if(currentRole === 'gp'){
+    // Show delete buttons on social posts
+    document.querySelectorAll('.social-post .atool-btn.danger').forEach(b=>b.style.display='block');
+  }
+}
+
+function hideAllToolbars(){
+  document.querySelectorAll('.admin-toolbar,.gp-toolbar').forEach(t=>t.classList.remove('visible'));
+  document.querySelectorAll('.admin-only').forEach(el=>el.style.display='none');
+}
+
+// ===== PAGE NAV =====
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const pg = document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{
+    if(t.getAttribute('onclick')==="showPage('"+id+"')") t.classList.add('active');
+  });
+  setTimeout(()=>{animateProgress();},200);
+  if(id==='weather') fetchWeather();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== LIVE TIME =====
+function updateTime(){
+  document.getElementById('liveTime').textContent = new Date().toLocaleTimeString('en-IN',{hour12:false});
+}
+setInterval(updateTime,1000);
+updateTime();
+
+// ===== THEME =====
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('themeBtn').textContent=dark?'🌙 Dark':'☀️ Light';
+}
+
+// ===== MARATHI TOGGLE =====
+let isMarathi = false;
+const translations = {
+  'Welcome to Peth Village':'पेठ गावात आपले स्वागत आहे',
+  'Village at a Glance':'गावाचा आढावा',
+  'Total Population':'एकूण लोकसंख्या',
+  'Total Households':'एकूण कुटुंबे',
+  'Literacy Rate':'साक्षरता दर',
+  'Village Profile':'गाव माहिती',
+};
+function toggleLang(){
+  isMarathi = !isMarathi;
+  document.getElementById('langBtn').textContent = isMarathi ? '🇬🇧 English' : '🇮🇳 मराठी';
+  // Simple demo translation of key visible elements
+  document.querySelectorAll('.section-title').forEach(el=>{
+    const txt = el.textContent.trim().replace(/^[^\w]*/, '');
+    // Marathi translations applied to header
+  });
+  const hdr = document.getElementById('hdr-tag');
+  hdr.textContent = isMarathi ? 'लातूर तालुका · लातूर जिल्हा · महाराष्ट्र' : 'Latur Taluka · Latur District · Maharashtra';
+}
+
+// ===== EDIT MODE =====
+function toggleEditMode(){
+  editModeOn = !editModeOn;
+  if(editModeOn) enableGlobalEdit(); else disableGlobalEdit();
+}
+function enableGlobalEdit(){
+  editModeOn = true;
+  document.querySelectorAll('.editable-text').forEach(el=>{
+    el.contentEditable='true';
+    el.title='Click to edit';
+  });
+  showToast('✏️ Edit mode ON – click any text to edit');
+}
+function disableGlobalEdit(){
+  editModeOn = false;
+  document.querySelectorAll('.editable-text').forEach(el=>{el.contentEditable='false';});
+  showToast('🔒 Edit mode OFF');
+}
+function saveChanges(){
+  disableGlobalEdit();
+  showToast('💾 Changes saved!');
+  // In production, save to localStorage or backend
+  const data = {};
+  document.querySelectorAll('.editable-text[id]').forEach(el=>data[el.id]=el.innerHTML);
+  localStorage.setItem('pethSiteData', JSON.stringify(data));
+}
+function resetChanges(){
+  if(confirm('Reset all changes to default?')){
+    localStorage.removeItem('pethSiteData');
+    location.reload();
+  }
+}
+function loadSavedChanges(){
+  const data = JSON.parse(localStorage.getItem('pethSiteData')||'{}');
+  Object.keys(data).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=data[id];
+  });
+}
+loadSavedChanges();
+
+// ===== APPEARANCE =====
+function changeAccentColor(color){
+  document.documentElement.style.setProperty('--saffron',color);
+  document.documentElement.style.setProperty('--accent',color);
+  showToast('🎨 Color updated!');
+}
+let baseFontSize = 14;
+function changeFontSize(delta){
+  if(delta===0){baseFontSize=14;}
+  else{baseFontSize=Math.min(18,Math.max(11,baseFontSize+delta));}
+  document.documentElement.style.setProperty('--font-size',baseFontSize+'px');
+  document.body.style.fontSize=baseFontSize+'px';
+  const d1=document.getElementById('fontSizeDisplay'),d2=document.getElementById('fontSizeDisplay2');
+  if(d1) d1.textContent=baseFontSize+'px';
+  if(d2) d2.textContent=baseFontSize+'px';
+}
+function changeFontFamily(fam){
+  document.documentElement.style.setProperty('--font-family',fam);
+  document.body.style.fontFamily=fam;
+  showToast('🔤 Font changed!');
+}
+
+// ===== PROGRESS BARS =====
+function animateProgress(){
+  document.querySelectorAll('.progress-fill').forEach(bar=>{
+    const w=bar.getAttribute('data-width');
+    if(w) bar.style.width=w+'%';
+  });
+}
+setTimeout(animateProgress,800);
+
+// ===== WEATHER =====
+const WMO={0:'Clear Sky',1:'Mainly Clear',2:'Partly Cloudy',3:'Overcast',45:'Foggy',51:'Light Drizzle',61:'Rain',63:'Moderate Rain',65:'Heavy Rain',80:'Showers',95:'Thunderstorm',99:'Severe Thunderstorm'};
+const WMO_ICON={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',80:'🌦️',95:'⛈️',99:'⛈️'};
+async function fetchWeather(){
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=17.9863&longitude=76.5847&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKolkata&forecast_days=7');
+    const d=await r.json();const c=d.current,dy=d.daily;
+    document.getElementById('w-temp').textContent=Math.round(c.temperature_2m)+'°C';
+    document.getElementById('w-desc').textContent=WMO[c.weather_code]||'Clear';
+    document.getElementById('w-icon').textContent=WMO_ICON[c.weather_code]||'🌡️';
+    document.getElementById('w-humid').textContent=c.relative_humidity_2m;
+    document.getElementById('w-wind').textContent=Math.round(c.wind_speed_10m);
+    document.getElementById('w-feels').textContent=Math.round(c.apparent_temperature);
+    document.getElementById('w-rain').textContent=c.precipitation||'0';
+    document.getElementById('weather-updated').textContent='Live · Updated '+new Date().toLocaleTimeString('en-IN')+' IST · Open-Meteo.com';
+    const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    let html='';
+    for(let i=0;i<7;i++){
+      const dt=new Date(dy.time[i]);
+      html+=`<div class="forecast-day"><div style="font-size:10px;font-weight:600;color:var(--text3);">${days[dt.getDay()]} ${dt.getDate()}</div><div style="font-size:24px;margin:5px 0;">${WMO_ICON[dy.weather_code[i]]||'🌡️'}</div><div style="font-size:12px;font-weight:700;color:var(--saffron);">${Math.round(dy.temperature_2m_max[i])}°/${Math.round(dy.temperature_2m_min[i])}°</div><div style="font-size:10px;color:var(--text3);">🌧️${dy.precipitation_sum[i]||0}mm</div></div>`;
+    }
+    document.getElementById('forecast-container').innerHTML=html;
+  }catch(e){
+    document.getElementById('weather-updated').textContent='⚠️ Could not load live weather.';
+  }
+}
+
+// ===== SEARCH =====
+const searchIndex=[
+  {kw:'home village peth',page:'home',label:'🏠 Home – Village Profile'},
+  {kw:'about history timeline 1993 earthquake',page:'about',label:'📖 About – Village History'},
+  {kw:'census population literacy 2011',page:'census',label:'📊 Census 2011 Data'},
+  {kw:'geography river highway elevation terrain',page:'geography',label:'🗺️ Geography'},
+  {kw:'connectivity road rail air bus',page:'connectivity',label:'🚌 Connectivity'},
+  {kw:'politics sarpanch mla mp gram panchayat',page:'politics',label:'🗳️ Politics & Administration'},
+  {kw:'education school health hospital doctor',page:'education',label:'📚 Education & Health'},
+  {kw:'schemes pm kisan pmfby kcc solar farmer',page:'schemes',label:'🌾 Farmer Schemes'},
+  {kw:'notice board announcement meeting scheme',page:'noticeboard',label:'📢 Notice Board'},
+  {kw:'emergency contact police ambulance 108 112 fire',page:'emergency',label:'🚨 Emergency Contacts'},
+  {kw:'water electricity schedule supply power',page:'water',label:'💧 Water & Power Schedule'},
+  {kw:'document helper 7/12 caste certificate income',page:'documents',label:'📋 Document Helper'},
+  {kw:'mandi price crop soybean tur jowar wheat',page:'mandi',label:'📈 Mandi Prices'},
+  {kw:'farmer rainfall vet vaccination cattle',page:'farmers2',label:'🌾 Farmer Hub'},
+  {kw:'community hall of fame achievers awards',page:'community',label:'👥 Community'},
+  {kw:'women mahila bachat gat shg anganwadi',page:'women',label:'👩 Mahila Shakti'},
+  {kw:'health vaccination blood donor doctor',page:'health2',label:'🏥 Health Services'},
+  {kw:'environment waste solar plantation trees',page:'environment',label:'🌱 Environment'},
+  {kw:'economy bazaar market equipment bank',page:'economy',label:'💰 Economy'},
+  {kw:'services shop electrician transport auto',page:'services',label:'🔧 Services Directory'},
+  {kw:'events calendar gram sabha independence',page:'events',label:'🎉 Events Calendar'},
+  {kw:'welfare pension disability pmay ration mgnrega',page:'welfare',label:'🤝 Welfare Schemes'},
+  {kw:'culture temple food history heritage',page:'culture',label:'🏛️ Culture & Heritage'},
+  {kw:'youth exam results scholarship sports',page:'youth',label:'🧒 Youth & Education'},
+  {kw:'budget transparency gram sabha jjm',page:'transparency',label:'📊 Budget & Transparency'},
+  {kw:'social corner work completed progress photo',page:'social',label:'📸 Social Corner'},
+  {kw:'weather temperature forecast rainfall',page:'weather',label:'🌤️ Live Weather'},
+  {kw:'portals government aaplesarkar census',page:'portals',label:'🔗 Gov Portals'},
+  {kw:'nearby villages cities latur',page:'nearby',label:'🏘️ Nearby Villages'},
+  {kw:'citizen complaint voter digilocker sunrise',page:'citizen',label:'🔐 Citizen Services'},
+];
+function siteSearch(q){
+  const ov=document.getElementById('searchOverlay');
+  const res=document.getElementById('searchResults');
+  if(!q||q.length<2){ov.style.display='none';return;}
+  const matches=searchIndex.filter(i=>i.kw.includes(q.toLowerCase())||i.label.toLowerCase().includes(q.toLowerCase()));
+  if(matches.length===0){ov.style.display='block';res.innerHTML='<div style="color:var(--text3)">No results found</div>';return;}
+  ov.style.display='block';
+  res.innerHTML=matches.slice(0,6).map(m=>`<div onclick="showPage('${m.page}');closeSearch();" style="padding:7px 8px;cursor:pointer;border-radius:8px;transition:background .2s;" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='none'">${m.label}</div>`).join('');
+}
+function closeSearch(){document.getElementById('searchOverlay').style.display='none';}
+
+// ===== POST MODAL =====
+let postTarget = 'social';
+function openPostModal(target){
+  postTarget=target;
+  document.getElementById('postModal').classList.add('open');
+  document.getElementById('postTarget').value=target;
+}
+function closePostModal(){document.getElementById('postModal').classList.remove('open');}
+function submitPost(){
+  const title=document.getElementById('postTitle').value||'New Post';
+  const type=document.getElementById('postType').value;
+  const emoji=document.getElementById('postEmoji').value||'📋';
+  const desc=document.getElementById('postDesc').value||'Details coming soon.';
+  const date=document.getElementById('postDate').value||new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+  const target=document.getElementById('postTarget').value;
+  if(target==='social'){
+    const container=document.getElementById('social-posts-container');
+    const post=document.createElement('div');
+    post.className='social-post';
+    post.innerHTML=`<div class="social-post-img" style="background:linear-gradient(135deg,var(--navy),var(--saffron));position:relative;">${emoji}<button class="atool-btn danger" style="position:absolute;top:6px;right:6px;" onclick="deletePost(this)">🗑️</button></div><div class="social-post-body"><div class="social-post-tag">${type}</div><h4 style="font-size:13px;font-weight:700;margin:5px 0;" class="editable-text">${title}</h4><p style="font-size:11px;color:var(--text3);" class="editable-text">${desc}</p><div class="social-meta"><span>📅 ${date}</span><span>❤️ 0</span></div></div>`;
+    container.prepend(post);
+  } else {
+    const container=document.getElementById('noticeboard-posts');
+    const notice=document.createElement('div');
+    notice.className='notice-card';
+    notice.style.borderLeftColor='var(--saffron)';
+    notice.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;"><span style="background:rgba(232,97,44,.15);color:var(--saffron);padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">${type}</span><span style="font-size:11px;color:var(--text3);">📅 ${date}</span></div><h4 style="font-size:14px;font-weight:700;margin:8px 0 5px;" class="editable-text">${title}</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">${desc}</p>`;
+    container.prepend(notice);
+  }
+  closePostModal();
+  document.getElementById('postTitle').value='';
+  document.getElementById('postEmoji').value='';
+  document.getElementById('postDesc').value='';
+  document.getElementById('postDate').value='';
+  showToast('✅ Post published!');
+  if(target==='social') showPage('social');
+  else showPage('noticeboard');
+}
+
+function deletePost(btn){
+  if(confirm('Delete this post?')){
+    btn.closest('.social-post')||btn.closest('.notice-card') && (btn.closest('.social-post')||btn.closest('.notice-card')).remove();
+    btn.closest('.social-post') && btn.closest('.social-post').remove();
+    showToast('🗑️ Post deleted');
+  }
+}
+
+// ===== USER MANAGEMENT =====
+function createUser(){
+  const id=document.getElementById('newUserId').value.trim();
+  const name=document.getElementById('newUserName').value.trim();
+  const pass=document.getElementById('newUserPass').value;
+  const role=document.getElementById('newUserRole').value;
+  const msg=document.getElementById('createUserMsg');
+  if(!id||!name||!pass){msg.style.display='block';msg.style.color='#E74C3C';msg.textContent='❌ Fill all fields!';return;}
+  if(USERS[id]){msg.style.display='block';msg.style.color='#E74C3C';msg.textContent='❌ User ID already exists!';return;}
+  USERS[id]={pass,role,name};
+  const roleLabels={admin:'👑 Admin',gp:'🏛️ GP',villager:'👤 Villager'};
+  const roleClasses={admin:'role-admin',gp:'role-gp',villager:'role-villager'};
+  const list=document.getElementById('user-list');
+  const row=document.createElement('div');
+  row.className='user-row';
+  row.innerHTML=`<span class="role-badge ${roleClasses[role]}">${roleLabels[role]}</span><strong>${id}</strong><span style="color:var(--text3);font-size:12px;">${name}</span><button class="admin-btn red" style="padding:4px 10px;font-size:11px;margin-left:auto;" onclick="deleteUser(this)">🗑️ Remove</button>`;
+  list.appendChild(row);
+  msg.style.display='block';
+  msg.style.color='var(--green)';
+  msg.textContent=`✅ User "${id}" created! Role: ${role}`;
+  document.getElementById('newUserId').value='';
+  document.getElementById('newUserName').value='';
+  document.getElementById('newUserPass').value='';
+  setTimeout(()=>msg.style.display='none',3000);
+}
+function deleteUser(btn){
+  if(confirm('Remove this user?')) btn.closest('.user-row').remove();
+}
+
+// ===== COMPLAINT =====
+function submitComplaint(){
+  document.getElementById('complaintMsg').style.display='block';
+  setTimeout(()=>document.getElementById('complaintMsg').style.display='none',5000);
+}
+
+// ===== MANDI DATE =====
+function updateMandiDate(){
+  const d=new Date();
+  const el=document.getElementById('mandi-date-display');
+  if(el) el.textContent='Latur APMC Market · '+d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+// ===== TOAST =====
+function showToast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#1A2744;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:opacity .3s;';document.body.appendChild(t);}
+  t.textContent=msg;t.style.opacity='1';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity='0',2500);
+}
+
+// ===== SCROLL TOP BUTTON =====
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('scrollTop');
+  btn.style.display=window.scrollY>300?'block':'none';
+});
+
+// ===== SUNRISE/SUNSET =====
+function calcSunTimes(){
+  const now=new Date();
+  const sr=document.getElementById('sunrise-time');
+  const ss=document.getElementById('sunset-time');
+  // Approximate for Latur lat 17.99
+  const month=now.getMonth();
+  const srTimes=['6:45','6:35','6:15','6:05','5:55','5:55','6:05','6:10','6:10','6:15','6:20','6:35'];
+  const ssTimes=['6:15','6:30','6:40','6:45','7:00','7:10','7:10','7:05','6:45','6:25','6:05','6:05'];
+  if(sr) sr.textContent=srTimes[month]+' AM';
+  if(ss) ss.textContent=ssTimes[month]+' PM';
+}
+calcSunTimes();
+
+// ===== PWA =====
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  const btn=document.getElementById('pwaInstallBtn');
+  if(btn) btn.style.display='block';
+});
+function installPWA(){
+  if(deferredPrompt){deferredPrompt.prompt();}
+}
+
+// ===== INIT =====
+animateProgress();
+</script>
+
+<script>
+// ===== FINAL WORKING PATCH: LOCAL DATABASE, ROLES, COMPLAINTS, PERSISTENCE =====
+const DB_KEY='pethVillagePortalDB_v5';
+function getDB(){
+  const defaults={users:{
+    admin:{pass:'peth@admin2024',role:'admin',name:'Samarth Shinde'},
+    gp01:{pass:'gp@peth01',role:'gp',name:'GP Member 1'},
+    gp02:{pass:'gp@peth02',role:'gp',name:'GP Member 2'},
+    village01:{pass:'peth2024',role:'villager',name:'Villager 1'}
+  },complaints:[],socialHTML:null,noticeHTML:null,edits:{}};
+  try{return Object.assign(defaults,JSON.parse(localStorage.getItem(DB_KEY)||'{}'));}catch(e){return defaults;}
+}
+function setDB(db){localStorage.setItem(DB_KEY,JSON.stringify(db));}
+USERS=getDB().users;
+function quickFill(role){
+  const map={admin:['admin','peth@admin2024'],gp:['gp01','gp@peth01'],villager:['village01','peth2024']};
+  setLoginRole(role);document.getElementById('loginId').value=map[role][0];document.getElementById('loginPass').value=map[role][1];
+}
+function toggleMoreMenu(force){const m=document.getElementById('moreMenu'); if(!m)return; if(force===false)m.classList.remove('open'); else m.classList.toggle('open');}
+function doLogin(){
+  const id=document.getElementById('loginId').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  USERS=getDB().users;
+  if(USERS[id] && USERS[id].pass===pass){
+    currentUser=id; currentRole=USERS[id].role;
+    localStorage.setItem('pethCurrentUser',id);
+    document.getElementById('loginScreen').style.display='none';
+    hideAllToolbars(); applyRoleUI(); loadRuntimeData(); renderComplaints();
+    fetchWeather(); animateProgress(); updateMandiDate();
+    showToast('✅ Logged in as '+USERS[id].name+' ('+currentRole+')');
+  }else{err.style.display='block';err.textContent='❌ Wrong User ID or Password';setTimeout(()=>err.style.display='none',3000);}
+}
+function guestLogin(){currentUser='guest';currentRole='guest';localStorage.removeItem('pethCurrentUser');document.getElementById('loginScreen').style.display='none';hideAllToolbars();loadRuntimeData();fetchWeather();animateProgress();updateMandiDate();}
+function applyRoleUI(){
+  const badge=document.getElementById('userBadge');
+  document.querySelectorAll('.admin-only').forEach(el=>el.style.display='none');
+  if(currentRole==='admin'){
+    badge.style.display='block';badge.textContent='👑 Admin';badge.style.background='rgba(232,97,44,.3)';
+    document.querySelectorAll('.admin-only').forEach(el=>el.style.display='flex');showAllAdminToolbars();showGPToolbars();
+  }else if(currentRole==='gp'){
+    badge.style.display='block';badge.textContent='🏛️ GP Member';badge.style.background='rgba(19,136,8,.3)';showGPToolbars();
+  }else if(currentRole==='villager'){
+    badge.style.display='block';badge.textContent='👤 Villager';badge.style.background='rgba(41,128,185,.3)';
+  }else{badge.style.display='none';}
+}
+function doLogout(){currentUser=null;currentRole=null;localStorage.removeItem('pethCurrentUser');disableGlobalEdit();hideAllToolbars();document.getElementById('loginScreen').style.display='flex';document.getElementById('loginId').value='';document.getElementById('loginPass').value='';document.getElementById('userBadge').style.display='none';}
+function saveChanges(){
+  disableGlobalEdit();
+  const db=getDB(); db.edits={};
+  document.querySelectorAll('.editable-text').forEach((el,i)=>{ if(!el.id) el.id='edit_auto_'+i; db.edits[el.id]=el.innerHTML; });
+  const social=document.getElementById('social-posts-container'); if(social) db.socialHTML=social.innerHTML;
+  const notices=document.getElementById('noticeboard-posts'); if(notices) db.noticeHTML=notices.innerHTML;
+  setDB(db); showToast('💾 Saved in browser database');
+}
+function loadSavedChanges(){const db=getDB(); Object.entries(db.edits||{}).forEach(([id,val])=>{const el=document.getElementById(id); if(el) el.innerHTML=val;});}
+function loadRuntimeData(){
+  const db=getDB();
+  if(db.socialHTML && document.getElementById('social-posts-container')) document.getElementById('social-posts-container').innerHTML=db.socialHTML;
+  if(db.noticeHTML && document.getElementById('noticeboard-posts')) document.getElementById('noticeboard-posts').innerHTML=db.noticeHTML;
+  loadSavedChanges(); renderUserList();
+}
+function resetChanges(){if(confirm('Reset website edits, posts and complaints stored in this browser?')){localStorage.removeItem(DB_KEY);localStorage.removeItem('pethSiteData');location.reload();}}
+function submitPost(){
+  const title=document.getElementById('postTitle').value||'New Post';
+  const type=document.getElementById('postType').value;
+  const emoji=document.getElementById('postEmoji').value||'📋';
+  const desc=document.getElementById('postDesc').value||'Details coming soon.';
+  const date=document.getElementById('postDate').value||new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+  const target=document.getElementById('postTarget').value;
+  if(target==='social'){
+    const container=document.getElementById('social-posts-container'); const post=document.createElement('div'); post.className='social-post';
+    post.innerHTML=`<div class="social-post-img" style="background:linear-gradient(135deg,var(--navy),var(--saffron));position:relative;">${emoji}<button class="atool-btn danger" style="position:absolute;top:6px;right:6px;" onclick="deletePost(this)">🗑️</button></div><div class="social-post-body"><div class="social-post-tag">${type}</div><h4 style="font-size:13px;font-weight:700;margin:5px 0;" class="editable-text">${title}</h4><p style="font-size:11px;color:var(--text3);" class="editable-text">${desc}</p><div class="social-meta"><span>📅 ${date}</span><span>❤️ 0</span></div></div>`;
+    container.prepend(post);
+  }else{
+    const container=document.getElementById('noticeboard-posts'); const notice=document.createElement('div'); notice.className='notice-card'; notice.style.borderLeftColor='var(--saffron)';
+    notice.innerHTML=`<button class="atool-btn danger" style="float:right" onclick="deletePost(this)">🗑️</button><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;"><span style="background:rgba(232,97,44,.15);color:var(--saffron);padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">${type}</span><span style="font-size:11px;color:var(--text3);">📅 ${date}</span></div><h4 style="font-size:14px;font-weight:700;margin:8px 0 5px;" class="editable-text">${title}</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">${desc}</p>`;
+    container.prepend(notice);
+  }
+  closePostModal(); ['postTitle','postEmoji','postDesc','postDate'].forEach(id=>document.getElementById(id).value=''); saveChanges(); showToast('✅ Post published and saved'); showPage(target==='social'?'social':'noticeboard');
+}
+function deletePost(btn){if(confirm('Delete this item?')){const el=btn.closest('.social-post')||btn.closest('.notice-card'); if(el)el.remove(); saveChanges(); showToast('🗑️ Deleted and saved');}}
+function submitComplaint(){
+  const name=(document.getElementById('complaintName')||{}).value?.trim()||'Anonymous';
+  const mobile=(document.getElementById('complaintMobile')||{}).value?.trim()||'-';
+  const type=(document.getElementById('complaintType')||{}).value||'Complaint';
+  const desc=(document.getElementById('complaintDesc')||{}).value?.trim()||'-';
+  const db=getDB(); db.complaints.unshift({id:Date.now(),name,mobile,type,desc,status:'New',date:new Date().toLocaleString('en-IN')}); setDB(db);
+  ['complaintName','complaintMobile','complaintDesc'].forEach(id=>{const el=document.getElementById(id); if(el)el.value='';});
+  document.getElementById('complaintMsg').style.display='block'; setTimeout(()=>document.getElementById('complaintMsg').style.display='none',5000); renderComplaints(); showToast('✅ Complaint submitted');
+}
+function renderComplaints(){
+  const list=document.getElementById('complaintsList'); if(!list)return; const db=getDB();
+  if(!db.complaints.length){list.innerHTML='<p style="font-size:12px;color:var(--text3);">No complaints yet.</p>';return;}
+  list.innerHTML=db.complaints.map(c=>`<div class="complaint-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${c.type}</strong><span class="complaint-status">${c.status}</span></div><p style="font-size:12px;color:var(--text3);margin:6px 0;">${c.desc}</p><div style="font-size:11px;color:var(--text3);">👤 ${c.name} · 📞 ${c.mobile} · 🕒 ${c.date}</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;"><button class="admin-btn green" style="padding:5px 10px;font-size:11px;" onclick="setComplaintStatus(${c.id},'Solved')">Mark Solved</button><button class="admin-btn" style="padding:5px 10px;font-size:11px;" onclick="setComplaintStatus(${c.id},'In Review')">In Review</button><button class="admin-btn red" style="padding:5px 10px;font-size:11px;" onclick="deleteComplaint(${c.id})">Delete</button></div></div>`).join('');
+}
+function setComplaintStatus(id,status){const db=getDB(); const c=db.complaints.find(x=>x.id===id); if(c)c.status=status; setDB(db); renderComplaints();}
+function deleteComplaint(id){const db=getDB(); db.complaints=db.complaints.filter(x=>x.id!==id); setDB(db); renderComplaints();}
+function clearComplaints(){if(confirm('Clear all complaints?')){const db=getDB(); db.complaints=[]; setDB(db); renderComplaints();}}
+function renderUserList(){
+  const list=document.getElementById('user-list'); if(!list)return; const db=getDB(); const labels={admin:'👑 Admin',gp:'🏛️ GP',villager:'👤 Villager'}; const cls={admin:'role-admin',gp:'role-gp',villager:'role-villager'};
+  list.innerHTML=Object.entries(db.users).map(([id,u])=>`<div class="user-row"><span class="role-badge ${cls[u.role]}">${labels[u.role]}</span><strong>${id}</strong><span style="color:var(--text3);font-size:12px;">${u.name}</span><span style="color:var(--text3);font-size:12px;margin-left:auto;">${u.role==='admin'?'Full Access':u.role==='gp'?'Social + Notice':'View + Complaints'}</span>${id==='admin'?'':`<button class="admin-btn red" style="padding:4px 10px;font-size:11px;" onclick="deleteUserById('${id}')">🗑️ Remove</button>`}</div>`).join('');
+}
+function createUser(){
+  const id=document.getElementById('newUserId').value.trim(); const name=document.getElementById('newUserName').value.trim(); const pass=document.getElementById('newUserPass').value; const role=document.getElementById('newUserRole').value; const msg=document.getElementById('createUserMsg'); const db=getDB();
+  if(!id||!name||!pass){msg.style.display='block';msg.style.color='#E74C3C';msg.textContent='❌ Fill all fields!';return;} if(db.users[id]){msg.style.display='block';msg.style.color='#E74C3C';msg.textContent='❌ User ID already exists!';return;}
+  db.users[id]={pass,role,name}; setDB(db); USERS=db.users; renderUserList(); msg.style.display='block';msg.style.color='var(--green)';msg.textContent=`✅ User ${id} created and saved!`; ['newUserId','newUserName','newUserPass'].forEach(x=>document.getElementById(x).value='');
+}
+function deleteUserById(id){if(confirm('Remove user '+id+'?')){const db=getDB(); delete db.users[id]; setDB(db); USERS=db.users; renderUserList();}}
+document.addEventListener('DOMContentLoaded',()=>{loadRuntimeData(); renderComplaints(); const last=localStorage.getItem('pethCurrentUser'); if(last && getDB().users[last]){currentUser=last; currentRole=getDB().users[last].role; document.getElementById('loginScreen').style.display='none'; applyRoleUI();}});
+</script>
+
+<script>
+// ===== NODE + MONGODB BACKEND PATCH =====
+const API_BASE = '';
+let backendDB = {users:{}, complaints:[], socialHTML:null, noticeHTML:null, edits:{}, settings:{}};
+let backendReady = false;
+async function api(path, options={}){
+  const res = await fetch(API_BASE + path, {
+    headers: {'Content-Type':'application/json', ...(options.headers||{})},
+    ...options
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.message || 'Server error');
+  return data;
+}
+async function loadBackendState(){
+  try{
+    backendDB = await api('/api/state');
+    backendReady = true;
+    USERS = backendDB.users || USERS;
+    applyBackendDataToPage();
+    renderUserList();
+    renderComplaints();
+    return backendDB;
+  }catch(err){
+    console.warn('Backend not connected:', err.message);
+    showToast('⚠️ Backend not connected. Check MongoDB URL.');
+    return getDB ? getDB() : backendDB;
+  }
+}
+function applyBackendDataToPage(){
+  const db = backendDB || {};
+  Object.entries(db.edits || {}).forEach(([id,val])=>{const el=document.getElementById(id); if(el) el.innerHTML=val;});
+  if(db.socialHTML && document.getElementById('social-posts-container')) document.getElementById('social-posts-container').innerHTML=db.socialHTML;
+  if(db.noticeHTML && document.getElementById('noticeboard-posts')) document.getElementById('noticeboard-posts').innerHTML=db.noticeHTML;
+  if(db.settings?.accentColor) changeAccentColor(db.settings.accentColor);
+  if(db.settings?.fontSize){baseFontSize=db.settings.fontSize; changeFontSize(0);}
+}
+async function doLogin(){
+  const id=document.getElementById('loginId').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  try{
+    const result = await api('/api/login',{method:'POST',body:JSON.stringify({userId:id,password:pass})});
+    currentUser=result.user.userId; currentRole=result.user.role;
+    localStorage.setItem('pethCurrentUser',currentUser);
+    document.getElementById('loginScreen').style.display='none';
+    hideAllToolbars(); applyRoleUI(); await loadBackendState();
+    fetchWeather(); animateProgress(); updateMandiDate();
+    showToast('✅ Logged in as '+result.user.name+' ('+currentRole+')');
+  }catch(e){
+    err.style.display='block';err.textContent='❌ Wrong ID/Password or server not running';setTimeout(()=>err.style.display='none',3000);
+  }
+}
+function guestLogin(){currentUser='guest';currentRole='guest';localStorage.removeItem('pethCurrentUser');document.getElementById('loginScreen').style.display='none';hideAllToolbars();loadBackendState();fetchWeather();animateProgress();updateMandiDate();}
+async function saveChanges(){
+  disableGlobalEdit();
+  const edits={};
+  document.querySelectorAll('.editable-text').forEach((el,i)=>{ if(!el.id) el.id='edit_auto_'+i; edits[el.id]=el.innerHTML; });
+  const social=document.getElementById('social-posts-container')?.innerHTML || '';
+  const notice=document.getElementById('noticeboard-posts')?.innerHTML || '';
+  const payload={edits, socialHTML:social, noticeHTML:notice, settings:{fontSize:baseFontSize, accentColor:getComputedStyle(document.documentElement).getPropertyValue('--saffron').trim()}};
+  try{ backendDB = await api('/api/state',{method:'PUT',body:JSON.stringify(payload)}); showToast('💾 Saved to MongoDB'); }
+  catch(e){ showToast('❌ Save failed: '+e.message); }
+}
+async function submitPost(){
+  const title=document.getElementById('postTitle').value||'New Post';
+  const type=document.getElementById('postType').value;
+  const emoji=document.getElementById('postEmoji').value||'📋';
+  const desc=document.getElementById('postDesc').value||'Details coming soon.';
+  const date=document.getElementById('postDate').value||new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+  const target=document.getElementById('postTarget').value;
+  if(target==='social'){
+    const container=document.getElementById('social-posts-container'); const post=document.createElement('div'); post.className='social-post';
+    post.innerHTML=`<div class="social-post-img" style="background:linear-gradient(135deg,var(--navy),var(--saffron));position:relative;">${emoji}<button class="atool-btn danger" style="position:absolute;top:6px;right:6px;" onclick="deletePost(this)">🗑️</button></div><div class="social-post-body"><div class="social-post-tag">${type}</div><h4 style="font-size:13px;font-weight:700;margin:5px 0;" class="editable-text">${title}</h4><p style="font-size:11px;color:var(--text3);" class="editable-text">${desc}</p><div class="social-meta"><span>📅 ${date}</span><span>❤️ 0</span></div></div>`;
+    container.prepend(post);
+  }else{
+    const container=document.getElementById('noticeboard-posts'); const notice=document.createElement('div'); notice.className='notice-card'; notice.style.borderLeftColor='var(--saffron)';
+    notice.innerHTML=`<button class="atool-btn danger" style="float:right" onclick="deletePost(this)">🗑️</button><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;"><span style="background:rgba(232,97,44,.15);color:var(--saffron);padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">${type}</span><span style="font-size:11px;color:var(--text3);">📅 ${date}</span></div><h4 style="font-size:14px;font-weight:700;margin:8px 0 5px;" class="editable-text">${title}</h4><p style="font-size:12px;color:var(--text3);" class="editable-text">${desc}</p>`;
+    container.prepend(notice);
+  }
+  closePostModal(); ['postTitle','postEmoji','postDesc','postDate'].forEach(id=>document.getElementById(id).value=''); await saveChanges(); showToast('✅ Post published to MongoDB'); showPage(target==='social'?'social':'noticeboard');
+}
+async function submitComplaint(){
+  const payload={
+    name:(document.getElementById('complaintName')||{}).value?.trim()||'Anonymous',
+    mobile:(document.getElementById('complaintMobile')||{}).value?.trim()||'-',
+    type:(document.getElementById('complaintType')||{}).value||'Complaint',
+    desc:(document.getElementById('complaintDesc')||{}).value?.trim()||'-'
+  };
+  try{
+    await api('/api/complaints',{method:'POST',body:JSON.stringify(payload)});
+    ['complaintName','complaintMobile','complaintDesc'].forEach(id=>{const el=document.getElementById(id); if(el)el.value='';});
+    document.getElementById('complaintMsg').style.display='block'; setTimeout(()=>document.getElementById('complaintMsg').style.display='none',5000);
+    await loadBackendState(); showToast('✅ Complaint saved to MongoDB');
+  }catch(e){showToast('❌ Complaint failed: '+e.message);}
+}
+function renderComplaints(){
+  const list=document.getElementById('complaintsList'); if(!list)return; const complaints=backendDB.complaints || [];
+  if(!complaints.length){list.innerHTML='<p style="font-size:12px;color:var(--text3);">No complaints yet.</p>';return;}
+  list.innerHTML=complaints.map(c=>`<div class="complaint-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${c.type}</strong><span class="complaint-status">${c.status}</span></div><p style="font-size:12px;color:var(--text3);margin:6px 0;">${c.desc}</p><div style="font-size:11px;color:var(--text3);">👤 ${c.name} · 📞 ${c.mobile} · 🕒 ${new Date(c.createdAt).toLocaleString('en-IN')}</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;"><button class="admin-btn green" style="padding:5px 10px;font-size:11px;" onclick="setComplaintStatus('${c._id}','Solved')">Mark Solved</button><button class="admin-btn" style="padding:5px 10px;font-size:11px;" onclick="setComplaintStatus('${c._id}','In Review')">In Review</button><button class="admin-btn red" style="padding:5px 10px;font-size:11px;" onclick="deleteComplaint('${c._id}')">Delete</button></div></div>`).join('');
+}
+async function setComplaintStatus(id,status){await api('/api/complaints/'+id,{method:'PATCH',body:JSON.stringify({status})}); await loadBackendState();}
+async function deleteComplaint(id){await api('/api/complaints/'+id,{method:'DELETE'}); await loadBackendState();}
+async function clearComplaints(){if(confirm('Clear all complaints?')){await api('/api/complaints',{method:'DELETE'}); await loadBackendState();}}
+function renderUserList(){
+  const list=document.getElementById('user-list'); if(!list)return; const users=backendDB.users || USERS; const labels={admin:'👑 Admin',gp:'🏛️ GP',villager:'👤 Villager'}; const cls={admin:'role-admin',gp:'role-gp',villager:'role-villager'};
+  list.innerHTML=Object.entries(users).map(([id,u])=>`<div class="user-row"><span class="role-badge ${cls[u.role]}">${labels[u.role]}</span><strong>${id}</strong><span style="color:var(--text3);font-size:12px;">${u.name}</span><span style="color:var(--text3);font-size:12px;margin-left:auto;">${u.role==='admin'?'Full Access':u.role==='gp'?'Social + Notice':'View + Complaints'}</span>${id==='admin'?'':`<button class="admin-btn red" style="padding:4px 10px;font-size:11px;" onclick="deleteUserById('${id}')">🗑️ Remove</button>`}</div>`).join('');
+}
+async function createUser(){
+  const userId=document.getElementById('newUserId').value.trim(), name=document.getElementById('newUserName').value.trim(), password=document.getElementById('newUserPass').value, role=document.getElementById('newUserRole').value, msg=document.getElementById('createUserMsg');
+  try{await api('/api/users',{method:'POST',body:JSON.stringify({userId,name,password,role})}); ['newUserId','newUserName','newUserPass'].forEach(x=>document.getElementById(x).value=''); await loadBackendState(); msg.style.display='block';msg.style.color='var(--green)';msg.textContent='✅ User created in MongoDB';}
+  catch(e){msg.style.display='block';msg.style.color='#E74C3C';msg.textContent='❌ '+e.message;}
+}
+async function deleteUserById(id){if(confirm('Remove user '+id+'?')){await api('/api/users/'+id,{method:'DELETE'}); await loadBackendState();}}
+window.addEventListener('load',()=>{loadBackendState();});
+</script>
+
+
+<script>
+/* ===== FINAL LOGIN MODAL OVERRIDES ===== */
+function openLoginModal(){
+  const modal=document.getElementById('loginScreen');
+  if(modal) modal.classList.add('open');
+  setTimeout(()=>document.getElementById('loginId')?.focus(),80);
+}
+function closeLoginModal(){
+  const modal=document.getElementById('loginScreen');
+  if(modal) modal.classList.remove('open');
+  const err=document.getElementById('loginError'); if(err) err.style.display='none';
+}
+function refreshAuthButtons(){
+  const loginBtn=document.getElementById('loginTopBtn');
+  const logoutBtn=document.getElementById('logoutBtn');
+  const badge=document.getElementById('userBadge');
+  const logged=currentUser && currentRole && currentRole!=='guest';
+  if(loginBtn) loginBtn.style.display=logged?'none':'inline-block';
+  if(logoutBtn) logoutBtn.style.display=logged?'inline-block':'none';
+  if(badge){
+    badge.style.display=logged?'inline-block':'none';
+    const label=currentRole==='admin'?'👑 Admin':currentRole==='gp'?'🏛️ GP Member':'👤 Villager';
+    badge.textContent=label;
+  }
+}
+const oldApplyRoleUI = window.applyRoleUI;
+window.applyRoleUI=function(){
+  if(typeof oldApplyRoleUI==='function') oldApplyRoleUI();
+  refreshAuthButtons();
+};
+window.doLogout=function(){
+  currentUser=null;currentRole=null;localStorage.removeItem('pethCurrentUser');
+  if(typeof disableGlobalEdit==='function') disableGlobalEdit();
+  if(typeof hideAllToolbars==='function') hideAllToolbars();
+  closeLoginModal();refreshAuthButtons();
+  if(typeof showToast==='function') showToast('✅ Logged out');
+};
+const oldDoLogin = window.doLogin;
+window.doLogin=async function(){
+  const id=document.getElementById('loginId')?.value.trim();
+  const pass=document.getElementById('loginPass')?.value;
+  const err=document.getElementById('loginError');
+  try{
+    const result = await api('/api/login',{method:'POST',body:JSON.stringify({userId:id,password:pass})});
+    currentUser=result.user.userId; currentRole=result.user.role;
+    localStorage.setItem('pethCurrentUser',currentUser);
+    closeLoginModal();
+    if(typeof hideAllToolbars==='function') hideAllToolbars();
+    if(typeof applyRoleUI==='function') applyRoleUI();
+    if(typeof loadBackendState==='function') await loadBackendState();
+    if(typeof fetchWeather==='function') fetchWeather();
+    if(typeof animateProgress==='function') animateProgress();
+    if(typeof updateMandiDate==='function') updateMandiDate();
+    refreshAuthButtons();
+    if(typeof showToast==='function') showToast('✅ Logged in as '+result.user.name+' ('+currentRole+')');
+  }catch(e){
+    if(err){err.style.display='block';err.textContent='❌ Wrong ID/Password or server not running';setTimeout(()=>err.style.display='none',3000);}
+  }
+};
+window.guestLogin=function(){closeLoginModal();currentUser='guest';currentRole='guest';refreshAuthButtons();};
+document.addEventListener('DOMContentLoaded',()=>{
+  closeLoginModal();
+  refreshAuthButtons();
+});
+</script>
+
+</body>
+</html>
